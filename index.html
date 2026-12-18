@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eglytė microsculptures</title>
+<meta name="claude:search" content="Simple online shop for Eglytė, wearable silver and gold microsculptures by a sculptor. Visitors switch between English and Latvian, browse pieces by where they are worn (ears, fingers, neck and heart, shoulder, buttons), pick silver or gold and a size, add to a bag or wishlist, read about the artist, or describe a custom order. Full-screen video of a silver ring in a summer meadow behind the page, a white top menu and black text on misty white panels scrolling over it with large photos and a serif wordmark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fefbec,#16130b);--ink:light-dark(#151515,#f3ead0);--soft:light-dark(#5e5838,#b6aa84);
+--line:light-dark(#efe6bf,#3b3420);--panel:light-dark(#faf4da,#221d10);--blue:var(--ink);--onblue:var(--bg)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;text-transform:uppercase;letter-spacing:.14em;line-height:1.25;margin:0}
+h2{font-size:clamp(20px,2.2vw,26px)!important}
+.mark,.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0}
+h2{font-size:clamp(32px,4vw,48px)}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;border-radius:0}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--bg);color:var(--ink)}
+.note{font-size:15.5px;color:var(--soft)}
+
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;min-height:72px;padding-inline:max(5vw,16px)}
+.top .l{font-size:16px;color:var(--soft);text-decoration:none}
+.mark{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:32px;text-decoration:none;line-height:1}
+.top .r{justify-self:end;display:flex;gap:18px;align-items:center}
+.top .r a{font-size:17px;color:var(--soft);text-decoration:none}.top .r a:hover{color:var(--ink)}
+#bagBtn{background:none;border:0;min-height:44px;padding:0 4px;font-size:17px}
+#bagBtn b{font-weight:500}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,16px) 10px}
+.cats{justify-content:safe center;gap:4px}
+.cats button{flex:none;min-height:44px;padding:0 14px;border:0;border-bottom:1px solid transparent;background:none;font-size:15.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.cats button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:560px){.top .r a.hide{display:none}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,72px) max(5vw,16px);gap:18px}
+.hero h1{font-size:clamp(52px,8vw,104px);font-style:italic;font-weight:500}
+.hero .sub{font-size:17px;text-transform:uppercase;letter-spacing:.22em;line-height:1.6;max-width:none}
+.hero .ph{background:url(img/hero.jpg) center 62%/cover;min-height:clamp(360px,62vh,640px)}
+.metals{display:flex;gap:18px;align-items:center;color:var(--soft);font-size:17px}
+.metals i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.hero .ph{order:-1;min-height:52vh}}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:44px 24px}
+.card{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:12px}
+.card .im{aspect-ratio:4/5;overflow:hidden;background:var(--panel);filter:grayscale(.15)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.card:hover .im img{transform:scale(1.04)}
+.card .nm{font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;line-height:1.4}
+.card .meta{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:17px}
+.card .meta b{font-weight:400;color:var(--ink)}
+.soon{grid-column:1/-1;background:var(--panel);padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.soon h3{font-size:18px}
+
+.custom{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.custom .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px)}
+.custom p{color:var(--soft)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+form label{display:flex;flex-direction:column;gap:6px;font-size:16px}
+form .full{grid-column:1/-1}
+input,select,textarea{font-size:16px;min-height:48px;padding:10px 12px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;padding-inline:0}
+select option{color:#151515}
+textarea{min-height:120px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--soft)}
+#done{grid-column:1/-1;background:var(--panel);padding:18px;white-space:pre-wrap;font-size:17px}
+@media(max-width:820px){.custom .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.art img{width:100%;aspect-ratio:16/10;object-fit:cover}
+@media(max-width:780px){.art{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:min(960px,94vw);width:100%;max-height:92vh}
+dialog::backdrop{background:rgb(10 10 12/.55)}
+.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.pd img{width:100%;height:100%;max-height:92vh;object-fit:cover}
+.pd .info{padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;gap:14px;overflow:auto}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:var(--bg);font-size:24px;line-height:1}
+@media(max-width:720px){.pd{grid-template-columns:1fr}.pd img{max-height:44vh}}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{min-width:52px;min-height:44px;border:1px solid var(--line);background:none;padding:0 14px}
+.opts button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.lbl{font-size:16px;color:var(--soft);margin:0 0 6px}
+#bag,#wish{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(440px,100vw)}
+#bag .in,#wish .in{padding:28px 24px;display:flex;flex-direction:column;gap:18px;min-height:100%}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.line img{width:64px;height:80px;object-fit:cover}
+.line small{display:block;color:var(--soft);font-size:15.5px}
+.line button{background:none;border:0;color:var(--soft);min-height:44px;text-decoration:underline}
+.tot{display:flex;justify-content:space-between;font-size:18px;margin-top:auto;padding-top:12px}
+</style>
+<style>
+.lang{display:flex;gap:2px}
+.hb{background:none;border:0;min-height:44px;padding:0 4px;font-size:17px}
+.hb b{font-weight:500}
+.heart{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--bg) 85%,transparent);font-size:20px;line-height:1}
+.heart[aria-pressed=true]{color:var(--ink)}
+.card .im{position:relative}
+@media(max-width:560px){#accBtn{display:none}}
+.lang button{background:none;border:0;min-height:44px;min-width:32px;font-size:15.5px;letter-spacing:.1em;color:var(--soft)}
+.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.top .l{display:flex;gap:18px}.top .l a{text-decoration:none}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,6vw,96px);align-items:center}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about blockquote{margin:24px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.25;max-width:32ch}
+@media(max-width:780px){.about{grid-template-columns:1fr}}
+@media(max-width:700px){
+.top{grid-template-columns:auto 1fr;grid-template-areas:"m m" "l r";row-gap:0;padding-top:10px}
+.top .mark{grid-area:m;justify-self:center}
+.top .l{grid-area:l}.top .r{grid-area:r;gap:10px}
+.top .l a.hide,.top .r a.hide{display:none}
+.top .l a{font-size:16px}}
+</style>
+<style>
+/* soil background trial */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0a;--ink:#f2eee6;--soft:#b9b2a5;--line:rgb(255 255 255/.16);--panel:rgb(8 8 7/.55)}
+body{background:#0b0b0a}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#0b0b0a url(img/bg.jpg) center 45%/cover no-repeat}
+header{background:rgb(11 11 10/.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero{grid-template-columns:1fr;min-height:calc(100vh - 110px);border-bottom:0}
+.hero .ph{display:none}
+.hero .txt{justify-content:flex-end;padding-bottom:clamp(28px,5vh,56px);background:linear-gradient(transparent 60%,rgb(0 0 0/.55))}
+.hero h1{font-size:clamp(52px,7vw,96px)}
+#shop,.custom,.art,footer{background:rgb(8 8 7/.62)}
+.custom{border-color:var(--line)}
+.btn{background:var(--ink);color:#0b0b0a;border-color:var(--ink)}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#0b0b0a}
+dialog{background:#121211}
+.heart{background:rgb(0 0 0/.45);color:#fff}
+select option{color:#151515}
+.mark,.hero h1,h2,h3,.card .nm,.hero .sub{background:linear-gradient(100deg,#8f9296 0%,#f4f5f6 28%,#a9acb0 46%,#ffffff 62%,#9a9da1 82%,#dfe1e3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{padding-right:.12em}
+.hcats{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:18px}
+.hcats a{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(26px,3.4vw,40px);line-height:1.2;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;
+ background:linear-gradient(100deg,#8f9296 0%,#f4f5f6 28%,#a9acb0 46%,#ffffff 62%,#9a9da1 82%,#dfe1e3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ opacity:0;transform:translateY(14px);animation:rise .9s ease forwards}
+.hcats a:hover{text-decoration:underline;text-decoration-color:#c9cbcd;text-underline-offset:6px}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hcats a{animation:none;opacity:1;transform:none}}
+.intro{background:rgb(8 8 7/.62);text-align:center;padding-block:clamp(40px,6vw,80px) 0}
+.intro .wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.intro p{margin:0}
+.intro .sub{font-size:17px;text-transform:uppercase;letter-spacing:.22em}
+@media(max-width:700px){body::before{background-size:200% auto;background-position:center 90px}}
+/* text only over the background */
+#shop,.custom,.art,footer,.intro,#about{background:transparent!important}
+main,footer{text-shadow:0 1px 12px rgb(0 0 0/.85)}
+.about,.art{grid-template-columns:minmax(0,1fr)!important;max-width:720px!important;text-align:center;justify-items:center}
+.about p,.art p{margin-inline:auto}
+.about blockquote{margin-inline:auto}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))!important;gap:0 32px!important}
+.card{position:relative;display:grid!important;grid-template-columns:1fr auto;gap:4px 12px!important;padding:22px 0!important;border-bottom:1px solid var(--line)!important}
+.card .nm{font-size:18px!important}
+.card .heart{position:static;width:44px;height:44px;background:none!important;align-self:start;margin:-10px -10px 0 0;display:grid;place-items:center}
+.card .meta{grid-column:1/-1}
+.custom{border:0!important}
+input,select,textarea{background:rgb(0 0 0/.25)!important}
+.card{grid-template-columns:56px 1fr auto!important;column-gap:16px!important;align-items:center}
+.card .nm{grid-column:2;grid-row:1;justify-self:start}
+.card .th{grid-column:1;grid-row:1/3;width:56px;height:56px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.card .meta{grid-column:2/-1!important;grid-row:2}
+.card .heart{grid-column:3;grid-row:1}
+.tri{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;vertical-align:-5px}
+[aria-pressed=true] .tri{fill:currentColor}
+[aria-pressed=true] .tri path{fill:none;stroke-width:2.2}
+.card .heart .tri{width:26px;height:26px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header .mark{font-size:44px;background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:#fff!important}
+header .top{min-height:84px}
+@media(max-width:700px){header .mark{font-size:38px}}
+/* video background, white bar, misty text panels */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#4a4a48;--line:rgb(0 0 0/.14);--panel:rgb(255 255 255/.6)}
+body{background:#e9ece4}
+body::before{display:none}
+.bgv{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-1;background:#e9ece4 url(img/bgposter.jpg) center/cover}
+@media(prefers-reduced-motion:reduce){.bgv{display:none}body{background:#e9ece4 url(img/bgposter.jpg) center/cover fixed}}
+header{background:#fff!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid rgb(0 0 0/.08)}
+header .mark{color:#111!important}
+header a,header button,.cats button{color:#111}
+.cats button{color:#555}.cats button[aria-pressed=true]{color:#111;border-bottom-color:#111}
+.hero .txt{background:none!important}
+main>.mist>section{background:transparent!important}
+.mist{background:rgb(255 255 255/.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+footer{background:rgb(255 255 255/.8)!important}
+main,footer{text-shadow:none!important;color:#111}
+.mark,.hero h1,h2,h3,.card .nm,.hero .sub,.intro .sub{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#111!important}
+.btn{background:#111;color:#fff;border-color:#111}
+.btn:hover{background:transparent;color:#111}
+.btn.ghost{background:transparent;color:#111;border-color:#111}
+.btn.ghost:hover{background:#111;color:#fff}
+input,select,textarea{background:rgb(255 255 255/.5)!important;color:#111;border-bottom-color:#111}
+input::placeholder,textarea::placeholder{color:#666}
+dialog{background:#fff;color:#111}
+.card .th{border-color:rgb(0 0 0/.15)}
+.heart,.card .heart{color:#111!important}
+</style>
+</head>
+<body>
+<video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
+
+<header>
+  <div class="top">
+    <div class="l"><a class="hide" href="#about" data-t="nAbout">About</a><a href="#custom" data-t="nCustom">Custom order</a></div>
+    <a class="mark" href="#top">Eglytė</a>
+    <div class="r">
+      <a class="hide" href="https://www.annaegleart.com" rel="noopener" data-t="nSculpt">Sculptures ↗</a>
+      <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="lv" aria-pressed="false">LV</button></div>
+      <button id="accBtn" class="hb" aria-label="Account"><span data-t="nAcc">Account</span></button>
+      <button id="wishBtn" class="hb" aria-label="Wishlist"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M12 7.6V12M12 12c-2 1.5-4.5 3.5-6 7.5-.4 1 .5 1.6 1.2.9M12 12v8.2c0 .9 1 1.2 1.3.4M12 12c2 1.5 4.5 3.5 6 7.5.4 1-.5 1.6-1.2.9"/></svg> <b id="wishN">0</b></button>
+      <button id="bagBtn" aria-label="Bag"><span data-t="nBag">Bag</span> <b id="bagN">0</b></button>
+    </div>
+  </div>
+  <div class="cats" id="cats" role="group" aria-label="Categories"></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="txt">
+    <h1 class="sr">Eglytė</h1>
+  </div>
+  <div class="ph" role="img" aria-label="Silver microsculpture rings on a hand"></div>
+</section>
+<div class="mist">
+
+<section class="band intro"><div class="wrap">
+  <p class="sub" data-t="tag">Microsculptures you can wear</p>
+  <p data-t="what" style="max-width:56ch;margin-top:14px">Eglytė are small sculptures you can wear: silver and gold forms that stand on three little legs, worn on the finger, the ear, the neck and heart, the shoulder, or as buttons. Like Anna Egle’s large sculptures, they draw in energy and radiate it to their wearer, accompanying them on the journey towards wholeness.</p>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    
+    <p style="margin-top:20px" data-t="a1">Eglytė are wearable microsculptures by Anna Egle, a Riga-based sculptor. She began making them in 2024, alongside her exhibition Trejdeviņi at MABOCA gallery, as small versions of her three-legged sculptures.</p>
+    <p data-t="a3">Anna holds an MA in Sculpture from the Art Academy of Latvia and has worked on sacred bronze sculptures up to nine metres tall. Her work has been shown in Riga, Vienna, Vilnius and Mexico City.</p>
+    <blockquote data-t="aQ">“I am not a jeweller. I approach these works the same way I approach my miniatures in bronze or silver.”</blockquote>
+  </div>
+</div></section>
+
+
+<section class="band" id="shop"><div class="wrap">
+  <div class="head">
+    <h2 id="catTitle">All pieces</h2>
+    <p class="note" data-t="ph">Names and prices are placeholders until Anna confirms them.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band custom" id="custom"><div class="wrap">
+  <div>
+    <h2 data-t="cT">Your own piece</h2>
+    <p style="margin-top:20px" data-t="cP">Tell Anna what you would like to wear: where on the body, silver or gold, and what it should carry for you. She replies with a sketch and a price.</p>
+  </div>
+  <form id="orderForm">
+    <label><span data-t="fName">Name</span><input id="oName" required autocomplete="name"></label>
+    <label><span data-t="fEmail">Email</span><input id="oEmail" type="email" required autocomplete="email"></label>
+    <label><span data-t="fWhere">Where to wear it</span><select id="oCat"></select></label>
+    <label><span data-t="fMetal">Metal</span><select id="oMetal"></select></label>
+    <label class="full"><span data-t="fSize">Ring size, length or other details</span><input id="oSize" data-tp="fSizeP" placeholder="For example: ring size 54"></label>
+    <label class="full"><span data-t="fIdea">Your idea</span><textarea id="oIdea" data-tp="fIdeaP" placeholder="A feeling, a person, a memory, a form you like"></textarea></label>
+    <div class="full"><button class="btn" type="submit" data-t="fBtn">Prepare my request</button></div>
+    <div id="done" hidden></div>
+  </form>
+</div></section>
+
+<section class="band"><div class="wrap art">
+  <div>
+    <h2 data-t="sT">The large sculptures</h2>
+    <p style="margin-top:20px" data-t="sP">Eglytė pieces are small versions of Anna Egle’s sculptural world: three-legged forms in composite, bronze and metal, often taller than a person.</p>
+    <a class="btn ghost" href="https://www.annaegleart.com" rel="noopener" data-t="sBtn">Visit annaegleart ↗</a>
+  </div>
+</div></section>
+</div>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span class="mark">Eglytė</span>
+  <span class="note" data-t="foot">Silver and gold microsculptures · Riga, Latvia</span>
+</div></footer>
+
+<dialog id="pd" aria-label="Piece"><button class="x" data-close aria-label="Close">×</button><div class="pd" id="pdBody"></div></dialog>
+
+<dialog id="bag" aria-label="Bag"><div class="in">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:32px" data-t="bT">Your bag</h2><button class="x" style="position:static" data-close aria-label="Close">×</button></div>
+  <div id="lines"></div>
+  <div class="tot"><span data-t="bTot">Total</span><span id="tot">€0</span></div>
+  <button class="btn" id="checkout" data-t="bCo">Checkout</button>
+  <p class="note" id="coNote" hidden data-t="bNote">Online payment is not connected yet. It will be added before the shop opens.</p>
+</div></dialog>
+
+<dialog id="wish" aria-label="Wishlist"><div class="in" style="padding:28px 24px;display:flex;flex-direction:column;gap:18px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:32px" data-t="wT">Wishlist</h2><button class="x" style="position:static" data-close aria-label="Close">×</button></div>
+  <div id="wlines"></div>
+</div></dialog>
+
+<dialog id="acc" aria-label="Account" style="max-width:min(520px,94vw)"><div style="padding:32px 28px;display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:32px" data-t="accT">Account</h2><button class="x" style="position:static" data-close aria-label="Close">×</button></div>
+  <p data-t="accP">Your account will keep your orders, wishlist, ring size and delivery address in one place.</p>
+  <p class="note" data-t="accN">Sign-in is not connected yet. It comes with the shop platform before launch. Until then your wishlist and bag are kept in this browser.</p>
+  <button class="btn ghost" id="accWish" data-t="accW">See my wishlist</button>
+</div></dialog>
+
+<script>
+{
+const T={
+en:{nAbout:'About',nCustom:'Custom order',nSculpt:'Sculptures ↗',nBag:'Bag',nAcc:'Account',wT:'Wishlist',wEmpty:'Tap the little three-legged figure next to a piece to keep it here.',view:'View',accT:'Account',accP:'Your account will keep your orders, wishlist, ring size and delivery address in one place.',accN:'Sign-in is not connected yet. It comes with the shop platform before launch. Until then your wishlist and bag are kept in this browser.',accW:'See my wishlist',tag:'Microsculptures you can wear',heroNote:'',what:'Eglytė are small sculptures you can wear: silver and gold forms that stand on three little legs, worn on the finger, the ear, the neck and heart, the shoulder, or as buttons. Like Anna Egle’s large sculptures, they draw in energy and radiate it to their wearer, accompanying them on the journey towards wholeness.',ph:'Names and prices are placeholders until Anna confirms them.',
+ aT:'About',a1:'Eglytė are wearable microsculptures by Anna Egle, a Riga-based sculptor. She began making them in 2024, alongside her exhibition Trejdeviņi at MABOCA gallery, as small versions of her three-legged sculptures.',
+ a2:'Like her monumental works, these microsculptures draw in a higher resource and energy and radiate it to their wearer. Standing on their three little legs, they accompany their wearer on the journey and bring them closer to wholeness.',
+ a3:'Anna holds an MA in Sculpture from the Art Academy of Latvia and has worked on sacred bronze sculptures up to nine metres tall. Her work has been shown in Riga, Vienna, Vilnius and Mexico City.',
+ aQ:'“I am not a jeweller. I approach these works the same way I approach my miniatures in bronze or silver.”',
+ cT:'Your own piece',cP:'Tell Anna what you would like to wear: where on the body, silver or gold, and what it should carry for you. She replies with a sketch and a price.',
+ fName:'Name',fEmail:'Email',fWhere:'Where to wear it',fMetal:'Metal',fSize:'Ring size, length or other details',fSizeP:'For example: ring size 54',fIdea:'Your idea',fIdeaP:'A feeling, a person, a memory, a form you like',fBtn:'Prepare my request',
+ sT:'The large sculptures',sP:'Eglytė pieces are small versions of Anna Egle’s sculptural world: three-legged forms in composite, bronze and metal, often taller than a person.',sBtn:'Visit annaegleart ↗',
+ foot:'Silver and gold microsculptures · Riga, Latvia',bT:'Your bag',bTot:'Total',bCo:'Checkout',bNote:'Online payment is not connected yet. It will be added before the shop opens.',
+ cats:{all:'All',ears:'Ears',fingers:'Fingers',neck:'Neck & heart',shoulder:'Shoulder',buttons:'Buttons'},allP:'All pieces',
+ soon:'new pieces coming soon',soonP:'These pieces are being made and photographed. You can already order your own.',own:'Order your own',
+ metal:'Metal',silver:'Silver',gold:'Gold',unsure:'Not sure yet',size:'Ring size (EU)',add:'Add to bag',pick:'Please choose a ring size',onReq:'Price on request',made:'Made by hand in Riga. Gold price is confirmed with your order.',
+ sz:'size',req:'on request',goldReq:' + gold on request',rm:'Remove',empty:'Your bag is empty.',
+ done:'Your request is ready. Sending is not connected yet, so nothing has been sent.',lN:'Name',lE:'Email',lW:'Where',lM:'Metal',lD:'Details',lI:'Idea',
+ txt:{tronis:'A ring that rises into three curling arms around a crown of loops.',koks:'Roots like fingers that grow into a branching crown.',ugunsputns:'A tall form opening into wings.',mezgls:'A low, close-fitting piece of folded silver.',laimnesis:'A small standing figure on three legs, made to walk with its wearer.',trijotne:'Three microsculptures composed together for one hand.'},setN:'Trejdeviņi set'},
+lv:{nAbout:'Par',nCustom:'Individuāls pasūtījums',nSculpt:'Skulptūras ↗',nBag:'Grozs',nAcc:'Konts',wT:'Vēlmju saraksts',wEmpty:'Pieskaries mazajam trijkājītim pie darba, lai to saglabātu šeit.',view:'Skatīt',accT:'Konts',accP:'Kontā būs tavi pasūtījumi, vēlmju saraksts, gredzena izmērs un piegādes adrese vienuviet.',accN:'Pieslēgšanās vēl nav ieslēgta. Tā tiks pievienota kopā ar veikala platformu pirms atvēršanas. Līdz tam vēlmju saraksts un grozs glabājas šajā pārlūkā.',accW:'Skatīt vēlmju sarakstu',tag:'Valkājamas mikroskulptūras',heroNote:'',what:'Eglytė ir mazas skulptūras, ko var valkāt: sudraba un zelta formas uz trim kājiņām, ko nēsā pirkstā, ausī, uz kakla un sirds, uz pleca vai kā pogas. Tāpat kā Annas Egles lielās skulptūras, tās piesaista enerģiju un izstaro to savam saimniekam, pavadot viņu ceļā uz veselumu.',ph:'Nosaukumi un cenas ir pagaidu, līdz Anna tos apstiprina.',
+ aT:'Par Eglytė',a1:'Eglytė ir valkājamas mikroskulptūras, ko veido Rīgā strādājošā tēlniece Anna Egle. Tās viņa sāka veidot 2024. gadā, vienlaikus ar izstādi “Trejdeviņi” galerijā MABOCA, kā savu trīskājaino skulptūru mazās versijas.',
+ a2:'Tāpat kā monumentālie darbi, arī šīs mikroskulptūras piesaista augstāku resursu un enerģiju un izstaro to savam saimniekam. Ar savām trim kājiņām tās pavada saimnieku ceļā un tuvina viņu veselumam.',
+ a3:'Annai ir maģistra grāds tēlniecībā (Latvijas Mākslas akadēmija), un viņa ir strādājusi pie sakrālām bronzas skulptūrām līdz deviņu metru augstumam. Viņas darbi izstādīti Rīgā, Vīnē, Viļņā un Mehiko.',
+ aQ:'“Neesmu juveliere. Pie šiem darbiem strādāju tāpat kā tad, kad veidoju miniatūras bronzā vai sudrabā.”',
+ cT:'Tavs darbs',cP:'Pastāsti Annai, ko vēlies valkāt: kur uz ķermeņa, sudrabā vai zeltā, un ko tam vajadzētu nest. Viņa atbildēs ar skici un cenu.',
+ fName:'Vārds',fEmail:'E-pasts',fWhere:'Kur valkāt',fMetal:'Metāls',fSize:'Gredzena izmērs, garums vai citas detaļas',fSizeP:'Piemēram: gredzena izmērs 54',fIdea:'Tava ideja',fIdeaP:'Sajūta, cilvēks, atmiņa, forma, kas patīk',fBtn:'Sagatavot pieprasījumu',
+ sT:'Lielās skulptūras',sP:'Eglytė darbi ir Annas Egles tēlniecības pasaules mazās versijas: trīskājainas formas kompozītā, bronzā un metālā, nereti augstākas par cilvēku.',sBtn:'Uz annaegleart ↗',
+ foot:'Sudraba un zelta mikroskulptūras · Rīga, Latvija',bT:'Tavs grozs',bTot:'Kopā',bCo:'Noformēt pirkumu',bNote:'Tiešsaistes maksājumi vēl nav pieslēgti. Tie tiks pievienoti pirms veikala atvēršanas.',
+ cats:{all:'Visi',ears:'Ausis',fingers:'Pirksti',neck:'Kakls un sirds',shoulder:'Plecs',buttons:'Pogas'},allP:'Visi darbi',
+ soon:'jauni darbi drīzumā',soonP:'Šie darbi top un tiek fotografēti. Savu vari pasūtīt jau tagad.',own:'Pasūtīt savu',
+ metal:'Metāls',silver:'Sudrabs',gold:'Zelts',unsure:'Vēl nezinu',size:'Gredzena izmērs (ES)',add:'Ielikt grozā',pick:'Lūdzu, izvēlies izmēru',onReq:'Cena pēc pieprasījuma',made:'Ar rokām darināts Rīgā. Zelta cenu apstiprinām pēc pasūtījuma.',
+ sz:'izmērs',req:'pēc pieprasījuma',goldReq:' + zelts pēc pieprasījuma',rm:'Noņemt',empty:'Tavs grozs ir tukšs.',
+ done:'Tavs pieprasījums ir gatavs. Sūtīšana vēl nav pieslēgta, tāpēc nekas nav nosūtīts.',lN:'Vārds',lE:'E-pasts',lW:'Kur',lM:'Metāls',lD:'Detaļas',lI:'Ideja',
+ txt:{tronis:'Gredzens, kas paceļas trīs vijīgās rokās ap cilpu vainagu.',koks:'Saknes kā pirksti, kas izaug zarotā vainagā.',ugunsputns:'Augsta forma, kas atveras spārnos.',mezgls:'Zems, cieši pieguļošs salocīta sudraba darbs.',laimnesis:'Maza stāvoša figūra uz trim kājām, kas iet līdzi savam saimniekam.',trijotne:'Trīs mikroskulptūras, kopā komponētas vienai rokai.'},setN:'Trejdeviņi komplekts'}};
+const TRI='<svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M12 7.6V12M12 12c-2 1.5-4.5 3.5-6 7.5-.4 1 .5 1.6 1.2.9M12 12v8.2c0 .9 1 1.2 1.3.4M12 12c2 1.5 4.5 3.5 6 7.5.4 1-.5 1.6-1.2.9"/></svg>';
+const CK=['all','ears','fingers','neck','shoulder','buttons'];
+const P=[
+ {id:'tronis',cat:'fingers',name:'Tronis',price:690,img:'img/pr-tronis.jpg'},
+ {id:'koks',cat:'fingers',name:'Trejdeviņu koks',price:620,img:'img/pr-koks.jpg'},
+ {id:'ugunsputns',cat:'fingers',name:'Ugunsputns',price:740,img:'img/pr-ugunsputns.jpg'},
+ {id:'mezgls',cat:'fingers',name:'Mezglu mezgls',price:560,img:'img/pr-mezgls.jpg'},
+ {id:'laimnesis',cat:'fingers',name:'Laimnesis',price:640,img:'img/pr-ausis.jpg'},
+ {id:'trijotne',cat:'fingers',name:'',price:1790,img:'img/pr-set.jpg'}
+];
+const $=s=>document.querySelector(s), eur=n=>'€'+n.toLocaleString('en-US');
+let lang='en';try{lang=localStorage.getItem('eg-lang')||(navigator.language||'').startsWith('lv')&&'lv'||'en'}catch(e){}
+let cat='all';
+const t=k=>T[lang][k], nm=p=>p.name||t('setN');
+let bag=[],wish=[];try{bag=JSON.parse(localStorage.getItem('eg-bag')||'[]');wish=JSON.parse(localStorage.getItem('eg-wish')||'[]')}catch(e){}
+const saveW=()=>{try{localStorage.setItem('eg-wish',JSON.stringify(wish))}catch(e){}};
+const save=()=>{try{localStorage.setItem('eg-bag',JSON.stringify(bag))}catch(e){}};
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  $('#lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $('#cats').innerHTML=CK.map(k=>`<button data-c="${k}" aria-pressed="${k===cat}">${t('cats')[k]}</button>`).join('');
+  const oc=$('#oCat').selectedIndex, om=$('#oMetal').selectedIndex;
+  $('#oCat').innerHTML=CK.slice(1).map(k=>`<option>${t('cats')[k]}</option>`).join('')+`<option>${t('unsure')}</option>`;
+  $('#oMetal').innerHTML=[t('silver'),t('gold'),t('unsure')].map(x=>`<option>${x}</option>`).join('');
+  if(oc>0)$('#oCat').selectedIndex=oc; if(om>0)$('#oMetal').selectedIndex=om;
+  draw();drawBag();drawWish();
+}
+function draw(){
+  const L=P.filter(p=>cat==='all'||p.cat===cat), label=t('cats')[cat];
+  $('#catTitle').textContent=cat==='all'?t('allP'):label;
+  $('#grid').innerHTML=L.map(p=>`<button class="card" data-id="${p.id}">
+   <img class="th" src="${p.img}" alt="" loading="lazy"><span class="nm">${nm(p)}</span><span class="heart" role="button" tabindex="0" data-w="${p.id}" aria-label="Wishlist" aria-pressed="${wish.includes(p.id)}">${TRI}</span>
+   <span class="meta"><span>${t('cats')[p.cat]}</span><b>${eur(p.price)}</b></span></button>`).join('')
+   +(L.length?'':`<div class="soon"><h3>${label}: ${t('soon')}</h3><p>${t('soonP')}</p><a class="btn" href="#custom">${t('own')}</a></div>`);
+}
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('eg-lang',lang)}catch(x){}applyLang()});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;
+  $('#cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();$('#shop').scrollIntoView()});
+
+const sizes=['48','50','52','54','56','58','60'];
+let cur=null,sel={};
+function openP(id){
+  cur=P.find(p=>p.id===id);sel={metal:'silver',size:null};
+  $('#pdBody').innerHTML=`<img src="${cur.img}" alt="${nm(cur)}">
+  <div class="info"><h2>${nm(cur)}</h2><span style="font-size:20px" id="pPrice">${eur(cur.price)}</span><p>${t('txt')[cur.id]}</p>
+   <div><p class="lbl">${t('metal')}</p><div class="opts" data-k="metal"><button data-v="silver" aria-pressed="true">${t('silver')}</button><button data-v="gold" aria-pressed="false">${t('gold')}</button></div></div>
+   ${cur.cat==='fingers'?`<div><p class="lbl">${t('size')}</p><div class="opts" data-k="size">${sizes.map(s=>`<button data-v="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>`:''}
+   <button class="btn" id="add">${t('add')}</button>
+   <p class="note">${t('made')}</p></div>`;
+  $('#pd').showModal();
+}
+function toggleW(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];saveW();draw();drawWish()}
+$('#grid').addEventListener('click',e=>{const h=e.target.closest('[data-w]');if(h){e.stopPropagation();toggleW(h.dataset.w);return}const c=e.target.closest('.card');if(c)openP(c.dataset.id)});
+$('#grid').addEventListener('keydown',e=>{const h=e.target.closest('[data-w]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();toggleW(h.dataset.w)}});
+function drawWish(){
+  const L=wish.map(id=>P.find(p=>p.id===id)).filter(Boolean);
+  $('#wishN').textContent=L.length;
+  $('#wlines').innerHTML=L.length?L.map(x=>`<div class="line"><img src="${x.img}" alt=""><div>${nm(x)}<small>${eur(x.price)}</small></div><span><button data-open="${x.id}">${t('view')}</button><button data-unw="${x.id}">${t('rm')}</button></span></div>`).join(''):`<p class="note">${t('wEmpty')}</p>`;
+}
+$('#wlines').addEventListener('click',e=>{const o=e.target.dataset.open,u=e.target.dataset.unw;if(u)toggleW(u);if(o){$('#wish').close();openP(o)}});
+$('#wishBtn').addEventListener('click',()=>$('#wish').showModal());
+$('#accBtn').addEventListener('click',()=>$('#acc').showModal());
+$('#accWish').addEventListener('click',()=>{$('#acc').close();$('#wish').showModal()});
+$('#pd').addEventListener('click',e=>{
+  const o=e.target.closest('.opts button');
+  if(o){const g=o.parentNode;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===o));sel[g.dataset.k]=o.dataset.v;
+    $('#pPrice').textContent=sel.metal==='gold'?t('onReq'):eur(cur.price)}
+  if(e.target.id==='add'){
+    if(cur.cat==='fingers'&&!sel.size){e.target.textContent=t('pick');return}
+    bag.push({id:cur.id,metal:sel.metal,size:sel.size});save();drawBag();$('#pd').close();$('#bag').showModal()}
+});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+
+function drawBag(){
+  const L=bag.map((b,i)=>({...P.find(p=>p.id===b.id),metal:(b.metal||'silver').toLowerCase(),size:b.size,i})).filter(x=>x.img);
+  $('#bagN').textContent=L.length;
+  $('#lines').innerHTML=L.length?L.map(x=>`<div class="line"><img src="${x.img}" alt=""><div>${nm(x)}<small>${t(x.metal)}${x.size?' · '+t('sz')+' '+x.size:''} · ${x.metal==='gold'?t('req'):eur(x.price)}</small></div><button data-rm="${x.i}">${t('rm')}</button></div>`).join(''):`<p class="note">${t('empty')}</p>`;
+  $('#tot').textContent=eur(L.filter(x=>x.metal!=='gold').reduce((s,x)=>s+x.price,0))+(L.some(x=>x.metal==='gold')?t('goldReq'):'');
+}
+$('#lines').addEventListener('click',e=>{const r=e.target.dataset.rm;if(r!==undefined){bag.splice(+r,1);save();drawBag()}});
+$('#bagBtn').addEventListener('click',()=>{$('#coNote').hidden=true;$('#bag').showModal()});
+$('#checkout').addEventListener('click',()=>{$('#coNote').hidden=false});
+
+$('#orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$('#'+id).value.trim();
+  const d=$('#done');d.hidden=false;
+  d.textContent=`${t('done')}\n\n${t('lN')}: ${v('oName')}\n${t('lE')}: ${v('oEmail')}\n${t('lW')}: ${v('oCat')}\n${t('lM')}: ${v('oMetal')}\n${t('lD')}: ${v('oSize')}\n${t('lI')}: ${v('oIdea')}`;
+});
+applyLang();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
