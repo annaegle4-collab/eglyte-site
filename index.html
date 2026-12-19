@@ -328,6 +328,10 @@ footer .legal a{color:inherit}
 .docw h2{font-size:26px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;margin:0 0 18px}
 .docw p{margin:0 0 14px;line-height:1.5}
 </style>
+<style>
+#pd .bk{position:absolute;top:14px;left:16px;z-index:3;background:rgb(255 255 255/.85);border:0;min-height:40px;padding:0 16px;font-family:inherit;font-size:16px;color:#3a2412;cursor:pointer;letter-spacing:.04em}
+#pd .gal{padding-top:0}
+</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
@@ -432,14 +436,14 @@ footer .legal a{color:inherit}
 </div></dialog>
 
 <dialog id="doc" aria-label="Information"><button class="x" data-close aria-label="Close">×</button><div class="docw"><div id="doc-privacy"><h2>Privacy policy</h2>
-<p><b>Who we are.</b> Eglytė, microsculptures by sculptor Anna Egle, Riga, Latvia. Seller: Anna Egle, self-employed artist (pašnodarbinātā), Riga, Latvia. Contact: <a href="mailto:hello@eglyte.com">hello@eglyte.com</a>.</p>
+<p><b>Who we are.</b> Eglytė, microsculptures by sculptor Anna Egle, Riga, Latvia. Seller: Anna Egle, self-employed artist (pašnodarbinātā), Matīsa iela 49, Riga, Latvia. Contact: <a href="mailto:hello@eglyte.com">hello@eglyte.com</a>.</p>
 <p><b>What we collect.</b> Only what you send us yourself: your name, email, delivery address and the details of your order or custom request, when you write to us or place an order.</p>
 <p><b>Why.</b> To answer you, make and deliver your piece, and keep the accounting records the law requires. We do not sell or share your data for advertising.</p>
 <p><b>Your browser.</b> Your wishlist, bag and language choice are kept only in your own browser (local storage). We use no analytics or advertising cookies.</p>
 <p><b>How long.</b> Messages are kept as long as needed to complete your order; invoices for the period required by Latvian law.</p>
 <p><b>Your rights.</b> Under the GDPR you can ask to see, correct or delete your data, or object to its use: write to hello@eglyte.com. You may also complain to the Latvian Data State Inspectorate (dvi.gov.lv).</p>
 <p class="note">Last updated: 19 December 2026.</p></div><div id="doc-terms"><h2>Terms of sale</h2>
-<p><b>Seller.</b> Anna Egle, self-employed artist (pašnodarbinātā), Riga, Latvia · <a href="mailto:hello@eglyte.com">hello@eglyte.com</a>.</p>
+<p><b>Seller.</b> Anna Egle, self-employed artist (pašnodarbinātā), Matīsa iela 49, Riga, Latvia · <a href="mailto:hello@eglyte.com">hello@eglyte.com</a>.</p>
 <p><b>Pieces.</b> Every Eglytė piece is made by hand in silver or gold, so each one is slightly unique. Prices are in euros and include VAT where applicable. Gold prices are confirmed individually.</p>
 <p><b>Ordering and payment.</b> Your order is confirmed when we reply by email with the payment details and you pay. The contract is concluded in English or Latvian.</p>
 <p><b>Delivery.</b> Pieces are shipped from Riga with tracking. Delivery time and cost are confirmed with your order. Made-to-order pieces may take several weeks.</p>
@@ -561,8 +565,18 @@ function openP(id){
    <p class="note">${t('made')}</p></div>
   <div class="more"><button class="nav" data-nav="-1" aria-label="Previous">‹</button><div class="mlist">${P.filter(p=>p!==cur).map(p=>`<div class="mi"><button class="mo" data-open="${p.id}" title="${nm(p)}"><img src="${p.img}" alt="${nm(p)}"></button><button class="mw" data-pw="${p.id}" aria-label="Wishlist" aria-pressed="${wish.includes(p.id)}">${TRI}</button></div>`).join('')}</div><button class="nav" data-nav="1" aria-label="Next">${lang==='lv'?'Nākamais':'Next'} ›</button></div>`;
   $('#pd').classList.toggle('bg2',P.indexOf(cur)%2===1);
-  if(!$('#pd').open)$('#pd').showModal();$('#pd').scrollTop=0;
+  if(!$('#pd').open){$('#pd').showModal();if(location.hash!=='#'+cur.id)history.pushState({pd:1},'','#'+cur.id)}else history.replaceState({pd:1},'','#'+cur.id);$('#pd').scrollTop=0;
 }
+(()=>{const d=$('#pd');
+ d.addEventListener('close',()=>{if(history.state&&history.state.pd)history.back();else if(location.hash)history.replaceState(null,'',location.pathname)});
+ addEventListener('popstate',()=>{if(d.open&&!(history.state&&history.state.pd))d.close()});
+ d.addEventListener('click',e=>{const t=e.target;if(t===d||t.id==='pdBody'||t.classList.contains('info')||t.classList.contains('more')||t.classList.contains('mlist')||t.classList.contains('gal')||t.classList.contains('ttl'))d.close()});
+ let acc=0,tm;d.addEventListener('wheel',e=>{if(d.scrollTop<=0&&e.deltaY<0){acc+=-e.deltaY;clearTimeout(tm);tm=setTimeout(()=>acc=0,400);if(acc>260){acc=0;d.close()}}else acc=0},{passive:true});
+ let y0=null;d.addEventListener('touchstart',e=>{y0=d.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+ d.addEventListener('touchmove',e=>{if(y0!==null&&e.touches[0].clientY-y0>110){y0=null;d.close()}},{passive:true});
+ d.querySelector('.x').insertAdjacentHTML('afterend','<button class="bk" data-close>‹ '+(lang==='lv'?'Atpakaļ':'Back')+'</button>');
+ d.querySelector('.bk').addEventListener('click',()=>d.close());
+})();
 function showG(i){const n=cur.imgs.length;i=(i+n)%n;$('#pdImg').src=cur.imgs[i];$('#pdImg').dataset.i=i;document.querySelectorAll('.gdots button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.gi===i))}
 $('#pdBody').addEventListener('click',e=>{
   const w=e.target.closest('[data-pw]');if(w){const id=w.dataset.pw;toggleW(id);document.querySelectorAll(`#pd [data-pw="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',wish.includes(id)));return}
