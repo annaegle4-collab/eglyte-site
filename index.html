@@ -217,6 +217,21 @@ dialog{background:#fff;color:#111}
 .card .th{border-color:rgb(0 0 0/.15)}
 .heart,.card .heart{color:#111!important}
 </style>
+<style>
+#pdImg{cursor:pointer}
+.gal{display:flex;flex-direction:column;gap:10px;min-width:0}
+.gal>img{width:100%;height:auto;max-height:72vh;object-fit:contain;background:#fff}
+.gdots{display:flex;gap:8px;justify-content:center}
+.gdots button{padding:0;border:1px solid transparent;background:none;width:56px;height:56px;border-radius:50%;overflow:hidden;cursor:pointer;opacity:.55}
+.gdots button[aria-pressed=true]{border-color:#111;opacity:1}
+.gdots img{width:100%;height:100%;object-fit:cover}
+@media(max-width:720px){.gal>img{max-height:50vh}}
+</style>
+<style>
+#pd::backdrop{background:#3b3a2e url(img/pdbg.jpg) center 70%/cover no-repeat}
+#pd{background:rgb(255 255 255/.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgb(0 0 0/.25)}
+#pd .gal>img{background:transparent}
+</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
@@ -359,12 +374,12 @@ lv:{nAbout:'Par',nCustom:'Individuāls pasūtījums',nSculpt:'Skulptūras ↗',n
 const TRI='<svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M12 7.6V12M12 12c-2 1.5-4.5 3.5-6 7.5-.4 1 .5 1.6 1.2.9M12 12v8.2c0 .9 1 1.2 1.3.4M12 12c2 1.5 4.5 3.5 6 7.5.4 1-.5 1.6-1.2.9"/></svg>';
 const CK=['all','ears','fingers','neck','shoulder','buttons'];
 const P=[
- {id:'tronis',cat:'fingers',name:'Tronis',price:690,img:'img/pr-tronis.jpg'},
- {id:'koks',cat:'fingers',name:'Trejdeviņu koks',price:620,img:'img/pr-koks.jpg'},
- {id:'ugunsputns',cat:'fingers',name:'Ugunsputns',price:740,img:'img/pr-ugunsputns.jpg'},
- {id:'mezgls',cat:'fingers',name:'Mezglu mezgls',price:560,img:'img/pr-mezgls.jpg'},
- {id:'laimnesis',cat:'fingers',name:'Laimnesis',price:640,img:'img/pr-ausis.jpg'},
- {id:'trijotne',cat:'fingers',name:'',price:1790,img:'img/pr-set.jpg'}
+ {id:'tronis',cat:'fingers',name:'Tronis',price:690,img:'img/p1b-th.jpg',imgs:['img/p1a.jpg','img/p1b.jpg']},
+ {id:'koks',cat:'fingers',name:'Trejdeviņu koks',price:620,img:'img/p2a-th.jpg',imgs:['img/p2a.jpg','img/p2b.jpg']},
+ {id:'ugunsputns',cat:'fingers',name:'Ugunsputns',price:740,img:'img/p3a-th.jpg',imgs:['img/p3a.jpg']},
+ {id:'laimnesis',cat:'ears',name:'Laimnesis',price:640,img:'img/p4a-th.jpg',imgs:['img/p4a.jpg']},
+ {id:'mezgls',cat:'fingers',name:'Mezglu mezgls',price:560,img:'img/p5a-th.jpg',imgs:['img/p5a.jpg']},
+ {id:'trijotne',cat:'fingers',name:'',price:1790,img:'img/p6a-th.jpg',imgs:['img/p6a.jpg','img/p6b.jpg']}
 ];
 const $=s=>document.querySelector(s), eur=n=>'€'+n.toLocaleString('en-US');
 let lang='en';try{lang=localStorage.getItem('eg-lang')||(navigator.language||'').startsWith('lv')&&'lv'||'en'}catch(e){}
@@ -402,7 +417,7 @@ const sizes=['48','50','52','54','56','58','60'];
 let cur=null,sel={};
 function openP(id){
   cur=P.find(p=>p.id===id);sel={metal:'silver',size:null};
-  $('#pdBody').innerHTML=`<img src="${cur.img}" alt="${nm(cur)}">
+  $('#pdBody').innerHTML=`<div class="gal"><img id="pdImg" src="${cur.imgs[0]}" alt="${nm(cur)}">${cur.imgs.length>1?`<div class="gdots">${cur.imgs.map((u,i)=>`<button data-gi="${i}" aria-pressed="${i===0}" aria-label="${i+1}"><img src="${u}" alt=""></button>`).join('')}</div>`:''}</div>
   <div class="info"><h2>${nm(cur)}</h2><span style="font-size:20px" id="pPrice">${eur(cur.price)}</span><p>${t('txt')[cur.id]}</p>
    <div><p class="lbl">${t('metal')}</p><div class="opts" data-k="metal"><button data-v="silver" aria-pressed="true">${t('silver')}</button><button data-v="gold" aria-pressed="false">${t('gold')}</button></div></div>
    ${cur.cat==='fingers'?`<div><p class="lbl">${t('size')}</p><div class="opts" data-k="size">${sizes.map(s=>`<button data-v="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>`:''}
@@ -410,6 +425,8 @@ function openP(id){
    <p class="note">${t('made')}</p></div>`;
   $('#pd').showModal();
 }
+function showG(i){const n=cur.imgs.length;i=(i+n)%n;$('#pdImg').src=cur.imgs[i];$('#pdImg').dataset.i=i;document.querySelectorAll('.gdots button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.gi===i))}
+$('#pdBody').addEventListener('click',e=>{const g=e.target.closest('[data-gi]');if(g){showG(+g.dataset.gi);return}if(e.target.id==='pdImg'&&cur.imgs.length>1)showG((+e.target.dataset.i||0)+1)});
 function toggleW(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];saveW();draw();drawWish()}
 $('#grid').addEventListener('click',e=>{const h=e.target.closest('[data-w]');if(h){e.stopPropagation();toggleW(h.dataset.w);return}const c=e.target.closest('.card');if(c)openP(c.dataset.id)});
 $('#grid').addEventListener('keydown',e=>{const h=e.target.closest('[data-w]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();toggleW(h.dataset.w)}});
