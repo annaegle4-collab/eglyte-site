@@ -332,6 +332,24 @@ footer .legal a{color:inherit}
 #pd .bk{position:absolute;top:14px;left:16px;z-index:3;background:rgb(255 255 255/.85);border:0;min-height:40px;padding:0 16px;font-family:inherit;font-size:16px;color:#3a2412;cursor:pointer;letter-spacing:.04em}
 #pd .gal{padding-top:0}
 </style>
+<style>
+/* category view: only the pieces, over the clear meadow photo, images above text */
+body.catv .hero,body.catv .mist>section:not(#shop),body.catv .mist>div:not(#shop){display:none!important}
+body.catv .mist{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.catv #shop{padding-top:40px;min-height:calc(100vh - 140px)}
+body.catv #shop .head{justify-content:center;text-align:center}
+body.catv #shop h2{color:#fff!important;-webkit-text-fill-color:#fff;background:none!important;text-shadow:0 0 14px rgb(40 24 10/.9),0 1px 3px rgb(40 24 10/.9)}
+body.catv #shop .grid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:26px!important}
+body.catv #shop .card{display:flex!important;flex-direction:column;align-items:center;text-align:center;width:200px;padding:18px 14px!important;border:0!important;border-radius:18px;background:rgb(255 255 255/.18);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#fff;text-shadow:0 0 10px rgb(40 24 10/.95),0 1px 2px rgb(40 24 10/.9);gap:8px!important}
+body.catv #shop .card .th{width:150px;height:150px;order:-1;border:2px solid rgb(255 255 255/.85)}
+body.catv #shop .card .nm,body.catv #shop .card .meta,body.catv #shop .card .meta *{color:#fff!important}
+body.catv #shop .card .meta{display:flex;gap:12px;justify-content:center}
+body.catv #shop .card .heart{position:absolute!important;top:14px;right:14px;margin:0!important;color:#fff!important;background:rgb(58 36 18/.35)!important}
+body.catv #shop .soon{background:rgb(255 255 255/.2);color:#fff;text-shadow:0 0 10px rgb(40 24 10/.95)}
+body.catv #shop .soon *{color:#fff}
+body.catv #shop .soon .btn{background:#fff;color:#3a2412!important;text-shadow:none}
+body.catv footer{display:none}
+</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
@@ -538,7 +556,7 @@ function applyLang(){
   if(oc>0)$('#oCat').selectedIndex=oc; if(om>0)$('#oMetal').selectedIndex=om;
   draw();drawBag();drawWish();
 }
-function setBg(){const e=document.getElementById('bgi');if(!e)return;const i=CK.indexOf(cat);e.classList.toggle('on',cat!=='all');e.style.backgroundImage=cat==='all'?'':`url(img/${i%2?'pdbg2':'pdbg'}.jpg)`}
+function setBg(){const e=document.getElementById('bgi');if(!e)return;const i=CK.indexOf(cat);e.classList.toggle('on',cat!=='all');document.body.classList.toggle('catv',cat!=='all');e.style.backgroundImage=cat==='all'?'':`url(img/${i%2?'pdbg2':'pdbg'}.jpg)`}
 function draw(){
   const L=P.filter(p=>cat==='all'||p.cat===cat), label=t('cats')[cat];
   $('#catTitle').textContent=cat==='all'?t('allP'):label;
@@ -550,7 +568,7 @@ function draw(){
 }
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('eg-lang',lang)}catch(x){}applyLang()});
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;
-  $('#cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();setBg();$('#shop').scrollIntoView()});
+  $('#cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();setBg();cat==='all'?$('#shop').scrollIntoView():scrollTo(0,0)});
 
 const sizes=['48','50','52','54','56','58','60'];
 let cur=null,sel={};
