@@ -296,6 +296,13 @@ header .top .l{grid-area:l}header .top .r{grid-area:r;gap:14px}}
 #pd .wbtn[aria-pressed=true]{background:#fff;color:#3a2412!important;text-shadow:none}
 #pd .wbtn[aria-pressed=true] *{color:#3a2412!important}
 </style>
+<style>
+.igi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;vertical-align:-4px}.igi .dot{fill:currentColor;stroke:none}
+header a.ig{display:grid;place-items:center;min-width:32px;min-height:44px}
+.iglink{text-decoration:none;color:inherit;display:inline-flex;gap:6px;align-items:center}
+#pd .shr{align-self:flex-start;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font-family:inherit;font-size:15px;cursor:pointer;padding:6px 0;text-shadow:0 0 6px rgb(58 36 18/.9)}
+#pd .shr .tri{width:18px;height:18px}
+</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
@@ -307,6 +314,7 @@ header .top .l{grid-area:l}header .top .r{grid-area:r;gap:14px}}
     <a class="mark" href="#top">Eglytė</a>
     <div class="r">
       <a class="hide" href="https://annaegle.com/" rel="noopener" data-t="nSculpt">Sculptures ↗</a>
+      <a class="ig" href="https://www.instagram.com/egglyto/" target="_blank" rel="noopener" aria-label="Instagram @egglyto"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg></a>
       <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="lv" aria-pressed="false">LV</button></div>
       <button id="accBtn" class="hb" aria-label="Account"><span data-t="nAcc">Account</span></button>
       <button id="wishBtn" class="hb" aria-label="Wishlist"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M12 7.6V12M12 12c-2 1.5-4.5 3.5-6 7.5-.4 1 .5 1.6 1.2.9M12 12v8.2c0 .9 1 1.2 1.3.4M12 12c2 1.5 4.5 3.5 6 7.5.4 1-.5 1.6-1.2.9"/></svg> <b id="wishN">0</b></button>
@@ -384,6 +392,7 @@ header .top .l{grid-area:l}header .top .r{grid-area:r;gap:14px}}
 <footer class="band"><div class="wrap">
   <span class="mark">Eglytė</span>
   <span class="note" data-t="foot">Silver and gold microsculptures · Riga, Latvia</span>
+  <a class="note iglink" href="https://www.instagram.com/egglyto/" target="_blank" rel="noopener"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg> @egglyto</a>
 </div></footer>
 
 <dialog id="ct" aria-label="Contacts"><button class="x" data-close aria-label="Close">×</button><div class="ctw">
@@ -392,6 +401,7 @@ header .top .l{grid-area:l}header .top .r{grid-area:r;gap:14px}}
    <p data-t="kP">Anna Egle's studio, Riga, Latvia. Every piece is made by hand here. For questions, sizes or a piece of your own, write to us.</p>
    <a class="btn" href="mailto:hello@eglyte.com" data-t="kB">Write a message</a>
    <p><a href="mailto:hello@eglyte.com" style="color:inherit">hello@eglyte.com</a></p>
+   <p class="note"><a href="https://www.instagram.com/egglyto/" target="_blank" rel="noopener" style="color:inherit">Instagram @egglyto</a></p>
    <p class="note"><a href="https://annaegle.com/" target="_blank" rel="noopener">annaegle.com</a></p></div>
 </div></dialog>
 
@@ -504,6 +514,7 @@ function openP(id){
    <div><p class="lbl">${t('metal')}</p><div class="opts" data-k="metal"><button data-v="silver" aria-pressed="true">${t('silver')}</button><button data-v="gold" aria-pressed="false">${t('gold')}</button></div></div>
    ${cur.cat==='fingers'?`<div><p class="lbl">${t('size')}</p><div class="opts" data-k="size">${sizes.map(s=>`<button data-v="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>`:''}
    <div class="acts"><button class="btn" id="add">${t('add')}</button><button class="wbtn" data-pw="${cur.id}" aria-pressed="${wish.includes(cur.id)}">${TRI}<span>${lang==='lv'?'Vēlmju sarakstā':'Wishlist'}</span></button></div>
+   <button class="shr" data-share="${cur.id}"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v7h14v-7"/></svg><span>${lang==='lv'?'Dalīties':'Share'}</span></button>
    <p class="note">${t('made')}</p></div>
   <div class="more"><button class="nav" data-nav="-1" aria-label="Previous">‹</button><div class="mlist">${P.filter(p=>p!==cur).map(p=>`<div class="mi"><button class="mo" data-open="${p.id}" title="${nm(p)}"><img src="${p.img}" alt="${nm(p)}"></button><button class="mw" data-pw="${p.id}" aria-label="Wishlist" aria-pressed="${wish.includes(p.id)}">${TRI}</button></div>`).join('')}</div><button class="nav" data-nav="1" aria-label="Next">${lang==='lv'?'Nākamais':'Next'} ›</button></div>`;
   $('#pd').classList.toggle('bg2',P.indexOf(cur)%2===1);
@@ -512,6 +523,8 @@ function openP(id){
 function showG(i){const n=cur.imgs.length;i=(i+n)%n;$('#pdImg').src=cur.imgs[i];$('#pdImg').dataset.i=i;document.querySelectorAll('.gdots button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.gi===i))}
 $('#pdBody').addEventListener('click',e=>{
   const w=e.target.closest('[data-pw]');if(w){const id=w.dataset.pw;toggleW(id);document.querySelectorAll(`#pd [data-pw="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',wish.includes(id)));return}
+  const sh=e.target.closest('[data-share]');if(sh){const id=sh.dataset.share,p=P.find(x=>x.id===id),url=location.origin+location.pathname+'#'+id,txt=nm(p)+' · Eglytė microsculptures';
+    if(navigator.share){navigator.share({title:nm(p),text:txt,url}).catch(()=>{})}else{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{sh.querySelector('span').textContent=lang==='lv'?'Saite nokopēta':'Link copied';setTimeout(()=>sh.querySelector('span').textContent=lang==='lv'?'Dalīties':'Share',2200)}).catch(()=>prompt('',url))}return}
   const n=e.target.closest('[data-nav]');if(n){const i=P.indexOf(cur),k=P.length;openP(P[(i+ +n.dataset.nav+k)%k].id);return}
   const o=e.target.closest('.mo[data-open]');if(o){openP(o.dataset.open);return}
   const g=e.target.closest('[data-gi]');if(g){showG(+g.dataset.gi);return}if(e.target.id==='pdImg'&&cur.imgs.length>1)showG((+e.target.dataset.i||0)+1)});
@@ -561,6 +574,7 @@ $('#orderForm').addEventListener('submit',e=>{
   location.href='mailto:hello@eglyte.com?subject='+encodeURIComponent('Eglytė custom order – '+v('oName'))+'&body='+encodeURIComponent(body);
 });
 applyLang();
+const h0=location.hash.slice(1);if(P.some(p=>p.id===h0))setTimeout(()=>openP(h0),300);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
