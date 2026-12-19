@@ -259,9 +259,11 @@ header .top .l{grid-area:l}header .top .r{grid-area:r;gap:14px}}
 @media(max-width:560px){header .top .r a[href*="annaegleart"]{display:none}}
 @media(max-width:480px){header .top .l a[href="#custom"]{display:none}header .top .r{gap:10px}}
 </style>
+<style>#bgi{position:fixed;inset:0;z-index:-1;background:center 65%/cover no-repeat;opacity:0;transition:opacity .6s;pointer-events:none}#bgi.on{opacity:1}</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
+<div id="bgi" aria-hidden="true"></div>
 
 <header>
   <div class="top">
@@ -418,8 +420,8 @@ const P=[
  {id:'tronis',cat:'fingers',name:'Tronis',price:690,img:'img/p1b-th.jpg',imgs:['img/p1a.jpg','img/p1b.jpg']},
  {id:'koks',cat:'fingers',name:'Trejdeviņu koks',price:620,img:'img/p2a-th.jpg',imgs:['img/p2a.jpg','img/p2b.jpg']},
  {id:'ugunsputns',cat:'fingers',name:'Ugunsputns',price:740,img:'img/p3a-th.jpg',imgs:['img/p3a.jpg']},
- {id:'laimnesis',cat:'ears',name:'Laimnesis',price:640,img:'img/p4a-th.jpg',imgs:['img/p4a.jpg']},
- {id:'mezgls',cat:'fingers',name:'Mezglu mezgls',price:560,img:'img/p5a-th.jpg',imgs:['img/p5a.jpg']},
+ {id:'mezgls',cat:'fingers',name:'Mezglu mezgls',price:560,img:'img/p4a-th.jpg',imgs:['img/p4a.jpg']},
+ {id:'laimnesis',cat:'ears',name:'Laimnesis',price:640,img:'img/p5a-th.jpg',imgs:['img/p5a.jpg']},
  {id:'trijotne',cat:'fingers',name:'',price:1790,img:'img/p6a-th.jpg',imgs:['img/p6a.jpg','img/p6b.jpg']}
 ];
 const $=s=>document.querySelector(s), eur=n=>'€'+n.toLocaleString('en-US');
@@ -442,6 +444,7 @@ function applyLang(){
   if(oc>0)$('#oCat').selectedIndex=oc; if(om>0)$('#oMetal').selectedIndex=om;
   draw();drawBag();drawWish();
 }
+function setBg(){const e=document.getElementById('bgi');if(!e)return;const i=CK.indexOf(cat);e.classList.toggle('on',cat!=='all');e.style.backgroundImage=cat==='all'?'':`url(img/${i%2?'pdbg2':'pdbg'}.jpg)`}
 function draw(){
   const L=P.filter(p=>cat==='all'||p.cat===cat), label=t('cats')[cat];
   $('#catTitle').textContent=cat==='all'?t('allP'):label;
@@ -452,7 +455,7 @@ function draw(){
 }
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('eg-lang',lang)}catch(x){}applyLang()});
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;
-  $('#cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();$('#shop').scrollIntoView()});
+  $('#cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();setBg();$('#shop').scrollIntoView()});
 
 const sizes=['48','50','52','54','56','58','60'];
 let cur=null,sel={};
