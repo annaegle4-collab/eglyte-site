@@ -297,6 +297,18 @@ header .top .l{grid-area:l}header .top .r{grid-area:r;gap:14px}}
 #pd .mw .tri{width:16px;height:16px;vertical-align:0}
 #pd .nav{background:none;border:1px solid rgb(255 255 255/.75);color:#fff;min-height:44px;padding:0 16px;font-family:inherit;font-size:16px;letter-spacing:.08em;cursor:pointer;text-shadow:0 0 6px rgb(58 36 18/.9);flex:none}
 @media(max-width:720px){#pd .more{padding:12px 10px}#pd .mlist{justify-content:flex-start}}
+.wai{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;vertical-align:-5px}.wai .dot{fill:currentColor;stroke:none}
+.mbar{display:none}
+@media(max-width:720px){.mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid rgb(0 0 0/.12);padding:0 4px env(safe-area-inset-bottom)}
+.mbar>*{min-height:56px;display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:0;color:#111;font-family:inherit;font-size:16px;text-decoration:none;text-shadow:none}
+.mbar b{font-weight:500}body{padding-bottom:64px}header .wa{display:none!important}}
+.qa{justify-self:end;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid currentColor;font-size:14px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.qa.ok{background:#fff;color:#3a2412!important;text-shadow:none}
+.card .meta .mr{display:flex;align-items:center;gap:14px}
+#pd .szc{margin-top:10px}#pd .szc summary{cursor:pointer;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:36px;display:flex;align-items:center}
+#pd .szc table{border-collapse:collapse;margin-top:8px;font-size:15px}#pd .szc th,#pd .szc td{padding:4px 12px 4px 0;text-align:left;border-bottom:1px solid rgb(255 255 255/.35)}
+#pd .szc p{font-size:14.5px;margin:8px 0 0}
+#pd .szh{font-size:14.5px;margin:6px 0 0;opacity:.95}
 </style>
 <style>
 #pd .acts{display:flex;gap:10px;flex-wrap:wrap}
@@ -350,9 +362,16 @@ body.catv #shop .soon *{color:#fff}
 body.catv #shop .soon .btn{background:#fff;color:#3a2412!important;text-shadow:none}
 body.catv footer{display:none}
 </style>
+<style>
+.mist{background:rgb(255 255 255/.24)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important}
+body:not(.catv) .mist,body:not(.catv) .mist *{text-shadow:0 0 14px rgb(255 255 255/.95),0 0 4px rgb(255 255 255/.95)!important}
+.mist .btn,.mist .btn *,.mist .qa.ok{text-shadow:none!important}
+footer{background:rgb(255 255 255/.4)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+</style>
 </head>
 <body>
-<video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
+<video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source id="bgsrc" type="video/mp4"></video>
+<script>(function(){var s=document.getElementById("bgsrc");s.src=matchMedia("(max-width:720px)").matches?"img/bg-m.mp4":"img/bg.mp4";s.parentNode.load()})()</script>
 <div id="bgi" aria-hidden="true"></div>
 
 <header>
@@ -361,6 +380,7 @@ body.catv footer{display:none}
     <a class="mark" id="home" href="/" aria-label="Eglytė – home">Eglytė</a>
     <div class="r">
       <a class="hide" href="https://annaegle.com/" rel="noopener" data-t="nSculpt">Sculptures ↗</a>
+      <a class="ig wa" href="https://wa.me/37125442599" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/><path d="M9.2 8.4c.3-.6.8-.6 1-.2l.7 1.6c.1.3 0 .5-.2.7l-.4.4c.5 1.1 1.4 2 2.5 2.5l.4-.4c.2-.2.5-.3.7-.2l1.6.7c.4.2.4.7-.2 1-1 .6-2.3.5-3.8-.5a9 9 0 0 1-2.8-2.8c-1-1.5-1.1-2.8-.5-3.8z" class="dot"/></svg></a>
       <a class="ig" href="https://www.instagram.com/egglyto/" target="_blank" rel="noopener" aria-label="Instagram @egglyto"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg></a>
       <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="lv" aria-pressed="false">LV</button></div>
       <button id="accBtn" class="hb" aria-label="Account"><span data-t="nAcc">Account</span></button>
@@ -440,15 +460,23 @@ body.catv footer{display:none}
   <a class="mark" href="#" onclick="event.preventDefault();document.getElementById('home').click()" style="text-decoration:none;color:inherit">Eglytė</a>
   <span class="note" data-t="foot">Silver and gold microsculptures · Made in the Baltics – Latvia</span>
   <a class="note iglink" href="https://www.instagram.com/egglyto/" target="_blank" rel="noopener"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg> @egglyto</a>
+  <a class="note iglink" href="https://wa.me/37125442599" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/><path d="M9.2 8.4c.3-.6.8-.6 1-.2l.7 1.6c.1.3 0 .5-.2.7l-.4.4c.5 1.1 1.4 2 2.5 2.5l.4-.4c.2-.2.5-.3.7-.2l1.6.7c.4.2.4.7-.2 1-1 .6-2.3.5-3.8-.5a9 9 0 0 1-2.8-2.8c-1-1.5-1.1-2.8-.5-3.8z" class="dot"/></svg> WhatsApp</a>
   <div class="legal"><span>© 2026 Eglytė</span><a href="#privacy" data-doc="privacy" data-t="lPriv">Privacy</a><a href="#terms" data-doc="terms" data-t="lTerms">Terms of sale</a></div>
 </div></footer>
 
+<nav class="mbar" aria-label="Quick links">
+ <button id="mWish" aria-label="Wishlist"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><path d="M12 7.6V12M12 12c-2 1.5-4.5 3.5-6 7.5-.4 1 .5 1.6 1.2.9M12 12v8.2c0 .9 1 1.2 1.3.4M12 12c2 1.5 4.5 3.5 6 7.5.4 1-.5 1.6-1.2.9"/></svg><span><b id="mWishN">0</b></span></button>
+ <button id="mCont"><span data-t="nCont">Contacts</span></button>
+ <a href="https://wa.me/37125442599" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/><path d="M9.2 8.4c.3-.6.8-.6 1-.2l.7 1.6c.1.3 0 .5-.2.7l-.4.4c.5 1.1 1.4 2 2.5 2.5l.4-.4c.2-.2.5-.3.7-.2l1.6.7c.4.2.4.7-.2 1-1 .6-2.3.5-3.8-.5a9 9 0 0 1-2.8-2.8c-1-1.5-1.1-2.8-.5-3.8z" class="dot"/></svg><span>WhatsApp</span></a>
+ <button id="mBag"><span data-t="nBag">Bag</span> <b id="mBagN">0</b></button>
+</nav>
 <dialog id="ct" aria-label="Contacts"><button class="x" data-close aria-label="Close">×</button><div class="ctw">
   <img src="img/contact.jpg" alt="Silver microsculptures on the studio table">
   <div class="cti"><h2 data-t="kT">Contacts</h2>
    <p data-t="kP">Anna Egle's studio, Riga, Latvia. Every piece is made by hand here. For questions, sizes or a piece of your own, write to us.</p>
    <a class="btn" href="mailto:hello@eglyte.com" data-t="kB">Write a message</a>
    <p><a href="mailto:hello@eglyte.com" style="color:inherit">hello@eglyte.com</a></p>
+   <p><a class="iglink" href="https://wa.me/37125442599" target="_blank" rel="noopener" style="color:inherit"><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/><path d="M9.2 8.4c.3-.6.8-.6 1-.2l.7 1.6c.1.3 0 .5-.2.7l-.4.4c.5 1.1 1.4 2 2.5 2.5l.4-.4c.2-.2.5-.3.7-.2l1.6.7c.4.2.4.7-.2 1-1 .6-2.3.5-3.8-.5a9 9 0 0 1-2.8-2.8c-1-1.5-1.1-2.8-.5-3.8z" class="dot"/></svg> WhatsApp +371 25 442 599</a></p>
    <p class="note"><a href="https://www.instagram.com/egglyto/" target="_blank" rel="noopener" style="color:inherit">Instagram @egglyto</a></p>
    <p class="note"><a href="https://annaegle.com/" target="_blank" rel="noopener">annaegle.com</a></p></div>
 </div></dialog>
@@ -506,7 +534,7 @@ en:{nAbout:'About',lPriv:'Privacy',lTerms:'Terms of sale',coP:'Our collectors re
  foot:'Silver and gold microsculptures · Made in the Baltics – Latvia',bT:'Your bag',bTot:'Total',bCo:'Checkout',bNote:'Online payment is coming soon. For now your order opens as an email to hello@eglyte.com: press send, and Anna will reply with payment details.',
  cats:{all:'Microsculptures',ears:'Ears',fingers:'Fingers',neck:'Neck & heart',shoulder:'Shoulder',buttons:'Buttons'},allP:'Microsculptures',
  soon:'new pieces coming soon',soonP:'These pieces are being made and photographed. You can already order your own.',own:'Order your own',
- metal:'Metal',silver:'Silver',gold:'Gold',unsure:'Not sure yet',size:'Ring size (EU)',add:'Add to bag',pick:'Please choose a ring size',onReq:'Price on request',made:'Made by hand in Riga. Gold price is confirmed with your order.',
+ metal:'Metal',silver:'Silver',gold:'Gold',unsure:'Not sure yet',size:'Ring size (EU)',szL:'Later',szH:'Not sure of your size? Choose “Later”: buy now and we confirm the size with you by email before making the ring.',szC:'Size chart',szT:['EU size','Inside circumference','Inside diameter','US (approx.)'],szN:'Wrap a thin strip of paper around your finger, mark where it meets, and measure the length in mm. Or measure the inside of a ring that fits you.',szB:'size confirmed later by email',added:'Added ✓',add:'Add to bag',pick:'Please choose a ring size',onReq:'Price on request',made:'Made by hand in Riga. Gold price is confirmed with your order.',
  sz:'size',req:'on request',goldReq:' + gold on request',rm:'Remove',empty:'Your bag is empty.',
  done:'Your email app is opening with this request to hello@eglyte.com. Press send there. If nothing opens, write to hello@eglyte.com.',lN:'Name',lE:'Email',lW:'Where',lM:'Metal',lD:'Details',lI:'Idea',
  txt:{tronis:'A ring that rises into three curling arms around a crown of loops.',koks:'Roots like fingers that grow into a branching crown.',ugunsputns:'A tall form opening into wings.',mezgls:'A low, close-fitting piece of folded silver.',laimnesis:'A pair of small standing figures that walk with their wearer, one at each ear.',trijotne:'A ring that rises in loops and curls, like a small figure standing on the hand.',set:'The earrings and the ring together, composed as one set.'},setN:'Trejdeviņi set'},
@@ -521,7 +549,7 @@ lv:{nAbout:'Par',lPriv:'Privātums',lTerms:'Pirkšanas noteikumi',coP:'Mūsu kol
  foot:'Sudraba un zelta mikroskulptūras · Radīts Baltijā – Latvijā',bT:'Tavs grozs',bTot:'Kopā',bCo:'Noformēt pirkumu',bNote:'Maksājumi tiešsaistē būs drīzumā. Pagaidām pasūtījums atveras kā e-pasts uz hello@eglyte.com: nospied “Sūtīt”, un Anna atbildēs ar apmaksas informāciju.',
  cats:{all:'Mikroskulptūras',ears:'Ausis',fingers:'Pirksti',neck:'Kakls un sirds',shoulder:'Plecs',buttons:'Pogas'},allP:'Mikroskulptūras',
  soon:'jauni darbi drīzumā',soonP:'Šie darbi top un tiek fotografēti. Savu vari pasūtīt jau tagad.',own:'Pasūtīt savu',
- metal:'Metāls',silver:'Sudrabs',gold:'Zelts',unsure:'Vēl nezinu',size:'Gredzena izmērs (ES)',add:'Ielikt grozā',pick:'Lūdzu, izvēlies izmēru',onReq:'Cena pēc pieprasījuma',made:'Ar rokām darināts Rīgā. Zelta cenu apstiprinām pēc pasūtījuma.',
+ metal:'Metāls',silver:'Sudrabs',gold:'Zelts',unsure:'Vēl nezinu',size:'Gredzena izmērs (ES)',szL:'Vēlāk',szH:'Nezini savu izmēru? Izvēlies “Vēlāk”: pērc tagad, un izmēru saskaņosim ar tevi e-pastā pirms gredzena izgatavošanas.',szC:'Izmēru tabula',szT:['ES izmērs','Iekšējais apkārtmērs','Iekšējais diametrs','ASV (aptuveni)'],szN:'Aptin ap pirkstu šauru papīra strēmeli, atzīmē, kur tā saskaras, un izmēri garumu milimetros. Vai izmēri iekšpusi gredzenam, kas tev der.',szB:'izmēru saskaņosim e-pastā',added:'Ielikts ✓',add:'Ielikt grozā',pick:'Lūdzu, izvēlies izmēru',onReq:'Cena pēc pieprasījuma',made:'Ar rokām darināts Rīgā. Zelta cenu apstiprinām pēc pasūtījuma.',
  sz:'izmērs',req:'pēc pieprasījuma',goldReq:' + zelts pēc pieprasījuma',rm:'Noņemt',empty:'Tavs grozs ir tukšs.',
  done:'Tiek atvērta tava e-pasta programma ar šo pieprasījumu uz hello@eglyte.com. Nospied tur “Sūtīt”. Ja nekas neatveras, raksti uz hello@eglyte.com.',lN:'Vārds',lE:'E-pasts',lW:'Kur',lM:'Metāls',lD:'Detaļas',lI:'Ideja',
  txt:{tronis:'Gredzens, kas paceļas trīs vijīgās rokās ap cilpu vainagu.',koks:'Saknes kā pirksti, kas izaug zarotā vainagā.',ugunsputns:'Augsta forma, kas atveras spārnos.',mezgls:'Zems, cieši pieguļošs salocīta sudraba darbs.',laimnesis:'Divas mazas stāvošas figūriņas, kas iet līdzi savam saimniekam, pa vienai pie katras auss.',trijotne:'Gredzens, kas paceļas cilpās un lokos kā maza figūra, kas stāv uz rokas.',set:'Auskari un gredzens kopā, komponēti kā viens komplekts.'},setN:'Trejdeviņi komplekts'}};
@@ -563,21 +591,21 @@ function draw(){
   $('#shop').classList.toggle('few',L.length<=1);
   $('#grid').innerHTML=L.map(p=>`<button class="card" data-id="${p.id}">
    <img class="th" src="${p.img}" alt="${nm(p)} – handmade silver microsculpture by Anna Egle" loading="lazy"><span class="nm">${nm(p)}</span><span class="heart" role="button" tabindex="0" data-w="${p.id}" aria-label="Wishlist" aria-pressed="${wish.includes(p.id)}">${TRI}</span>
-   <span class="meta"><span>${t('cats')[p.cat]}</span><b>${eur(p.price)}</b></span></button>`).join('')
+   <span class="meta"><span>${t('cats')[p.cat]}</span><span class="mr"><b>${eur(p.price)}</b><span class="qa" role="button" tabindex="0" data-qa="${p.id}">+ ${t('add')}</span></span></span></button>`).join('')
    +(L.length?'':`<div class="soon"><h3>${label}: ${t('soon')}</h3><p>${t('soonP')}</p><a class="btn" href="#custom">${t('own')}</a></div>`);
 }
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('eg-lang',lang)}catch(x){}applyLang()});
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;
   $('#cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();setBg();cat==='all'?$('#shop').scrollIntoView():scrollTo(0,0)});
 
-const sizes=['48','50','52','54','56','58','60'];
+const sizes=['48','50','52','54','56','58','60'],US=['4½','5½','6','7','7½','8½','9'];
 let cur=null,sel={};
 function openP(id){
   cur=P.find(p=>p.id===id);sel={metal:'silver',size:null};
   $('#pdBody').innerHTML=`<div class="gal"><img id="pdImg" src="${cur.imgs[0]}" alt="${nm(cur)} – Eglytė wearable microsculpture, handmade in Riga by sculptor Anna Egle">${cur.imgs.length>1?`<div class="gdots">${cur.imgs.map((u,i)=>`<button data-gi="${i}" aria-pressed="${i===0}" aria-label="${i+1}"><img src="${u}" alt=""></button>`).join('')}</div>`:''}</div>
   <div class="info"><div class="ttl"><h2>${nm(cur)}</h2></div><span style="font-size:20px" id="pPrice">${eur(cur.price)}</span><p>${t('txt')[cur.id]}</p>
    <div><p class="lbl">${t('metal')}</p><div class="opts" data-k="metal"><button data-v="silver" aria-pressed="true">${t('silver')}</button><button data-v="gold" aria-pressed="false">${t('gold')}</button></div></div>
-   ${cur.cat==='fingers'?`<div><p class="lbl">${t('size')}</p><div class="opts" data-k="size">${sizes.map(s=>`<button data-v="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>`:''}
+   ${cur.cat==='fingers'?`<div><p class="lbl">${t('size')}</p><div class="opts" data-k="size">${sizes.map(s=>`<button data-v="${s}" aria-pressed="false">${s}</button>`).join('')}<button data-v="later" aria-pressed="false">${t('szL')}</button></div><p class="szh">${t('szH')}</p><details class="szc"><summary>${t('szC')}</summary><table><tr>${t('szT').map(h=>`<th>${h}</th>`).join('')}</tr>${sizes.map((s,i)=>`<tr><td>${s}</td><td>${s} mm</td><td>${(s/Math.PI).toFixed(1)} mm</td><td>${US[i]}</td></tr>`).join('')}</table><p>${t('szN')}</p></details></div>`:''}
    <div class="acts"><button class="btn" id="add">${t('add')}</button><button class="wbtn" data-pw="${cur.id}" aria-label="Wishlist" title="Wishlist" aria-pressed="${wish.includes(cur.id)}">${TRI}<span class="sr">${lang==='lv'?'Vēlmju sarakstā':'Wishlist'}</span></button></div>
    <button class="shr" data-share="${cur.id}"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v7h14v-7"/></svg><span>${lang==='lv'?'Dalīties':'Share'}</span></button>
    <p class="note">${t('made')}</p></div>
@@ -604,11 +632,12 @@ $('#pdBody').addEventListener('click',e=>{
   const o=e.target.closest('.mo[data-open]');if(o){openP(o.dataset.open);return}
   const g=e.target.closest('[data-gi]');if(g){showG(+g.dataset.gi);return}if(e.target.id==='pdImg'&&cur.imgs.length>1)showG((+e.target.dataset.i||0)+1)});
 function toggleW(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];saveW();draw();drawWish()}
-$('#grid').addEventListener('click',e=>{const h=e.target.closest('[data-w]');if(h){e.stopPropagation();toggleW(h.dataset.w);return}const c=e.target.closest('.card');if(c)openP(c.dataset.id)});
-$('#grid').addEventListener('keydown',e=>{const h=e.target.closest('[data-w]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();toggleW(h.dataset.w)}});
+function quickAdd(q){bag.push({id:q.dataset.qa,metal:'silver',size:null});save();drawBag();q.textContent=t('added');q.classList.add('ok');setTimeout(()=>{q.textContent='+ '+t('add');q.classList.remove('ok')},1800)}
+$('#grid').addEventListener('click',e=>{const q=e.target.closest('[data-qa]');if(q){e.stopPropagation();quickAdd(q);return}const h=e.target.closest('[data-w]');if(h){e.stopPropagation();toggleW(h.dataset.w);return}const c=e.target.closest('.card');if(c)openP(c.dataset.id)});
+$('#grid').addEventListener('keydown',e=>{const q=e.target.closest('[data-qa]');if(q&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();quickAdd(q);return}const h=e.target.closest('[data-w]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();toggleW(h.dataset.w)}});
 function drawWish(){
   const L=wish.map(id=>P.find(p=>p.id===id)).filter(Boolean);
-  $('#wishN').textContent=L.length;
+  $('#wishN').textContent=L.length;$('#mWishN').textContent=L.length;
   $('#wlines').innerHTML=L.length?L.map(x=>`<div class="line"><img src="${x.img}" alt=""><div>${nm(x)}<small>${eur(x.price)}</small></div><span><button data-open="${x.id}">${t('view')}</button><button data-unw="${x.id}">${t('rm')}</button></span></div>`).join(''):`<p class="note">${t('wEmpty')}</p>`;
 }
 $('#wlines').addEventListener('click',e=>{const o=e.target.dataset.open,u=e.target.dataset.unw;if(u)toggleW(u);if(o){$('#wish').close();openP(o)}});
@@ -620,8 +649,7 @@ $('#pd').addEventListener('click',e=>{
   if(o){const g=o.parentNode;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===o));sel[g.dataset.k]=o.dataset.v;
     $('#pPrice').textContent=sel.metal==='gold'?t('onReq'):eur(cur.price)}
   if(e.target.id==='add'){
-    if(cur.cat==='fingers'&&!sel.size){e.target.textContent=t('pick');return}
-    bag.push({id:cur.id,metal:sel.metal,size:sel.size});save();drawBag();$('#pd').close();$('#bag').showModal()}
+    bag.push({id:cur.id,metal:sel.metal,size:sel.size==='later'?null:sel.size});save();drawBag();$('#pd').close();$('#bag').showModal()}
 });
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('[data-doc]').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();['privacy','terms'].forEach(k=>$('#doc-'+k).hidden=k!==l.dataset.doc);$('#doc').showModal();$('#doc').scrollTop=0}));
@@ -629,19 +657,29 @@ $('#home').addEventListener('click',e=>{e.preventDefault();document.querySelecto
   if(cat!=='all'){cat='all';$('#cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='all'));draw();setBg()}
   scrollTo({top:0,behavior:'smooth'})});
 $('#openC').addEventListener('click',e=>{e.preventDefault();$('#ct').showModal()});
+$('#mCont').addEventListener('click',()=>$('#ct').showModal());
+$('#mWish').addEventListener('click',()=>$('#wish').showModal());
+$('#mBag').addEventListener('click',()=>$('#bagBtn').click());
+(()=>{const d=$('#pd');let x0=null,y0=null,inG=false;
+ d.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.more,.szc table')){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;inG=!!e.target.closest('.gal')},{passive:true});
+ d.addEventListener('touchend',e=>{if(x0===null||!cur)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;const dir=dx<0?1:-1;
+  if(inG&&cur.imgs.length>1){showG((+$('#pdImg').dataset.i||0)+dir);return}
+  const i=P.indexOf(cur),k=P.length;openP(P[(i+dir+k)%k].id)},{passive:true});
+})();
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
 function drawBag(){
   const L=bag.map((b,i)=>({...P.find(p=>p.id===b.id),metal:(b.metal||'silver').toLowerCase(),size:b.size,i})).filter(x=>x.img);
-  $('#bagN').textContent=L.length;
-  $('#lines').innerHTML=L.length?L.map(x=>`<div class="line"><img src="${x.img}" alt=""><div>${nm(x)}<small>${t(x.metal)}${x.size?' · '+t('sz')+' '+x.size:''} · ${x.metal==='gold'?t('req'):eur(x.price)}</small></div><button data-rm="${x.i}">${t('rm')}</button></div>`).join(''):`<p class="note">${t('empty')}</p>`;
+  $('#bagN').textContent=L.length;$('#mBagN').textContent=L.length;
+  $('#lines').innerHTML=L.length?L.map(x=>`<div class="line"><img src="${x.img}" alt=""><div>${nm(x)}<small>${t(x.metal)}${x.size?' · '+t('sz')+' '+x.size:(x.cat==='fingers'?' · '+t('szB'):'')} · ${x.metal==='gold'?t('req'):eur(x.price)}</small></div><button data-rm="${x.i}">${t('rm')}</button></div>`).join(''):`<p class="note">${t('empty')}</p>`;
   $('#tot').textContent=eur(L.filter(x=>x.metal!=='gold').reduce((s,x)=>s+x.price,0))+(L.some(x=>x.metal==='gold')?t('goldReq'):'');
 }
 $('#lines').addEventListener('click',e=>{const r=e.target.dataset.rm;if(r!==undefined){bag.splice(+r,1);save();drawBag()}});
 $('#bagBtn').addEventListener('click',()=>{$('#coNote').hidden=true;$('#bag').showModal()});
 $('#checkout').addEventListener('click',()=>{$('#coNote').hidden=false;
   const L=bag.map(b=>({...P.find(p=>p.id===b.id),metal:(b.metal||'silver').toLowerCase(),size:b.size})).filter(x=>x.img);if(!L.length)return;
-  const body=L.map(x=>`${nm(x)} · ${t(x.metal)}${x.size?' · '+t('sz')+' '+x.size:''} · ${x.metal==='gold'?t('req'):eur(x.price)}`).join('\n')+'\n\n'+t('bTot')+': '+$('#tot').textContent+'\n\n'+t('lN')+':\n'+(lang==='lv'?'Piegādes adrese':'Delivery address')+':\n';
+  const body=L.map(x=>`${nm(x)} · ${t(x.metal)}${x.size?' · '+t('sz')+' '+x.size:(x.cat==='fingers'?' · '+t('szB'):'')} · ${x.metal==='gold'?t('req'):eur(x.price)}`).join('\n')+'\n\n'+t('bTot')+': '+$('#tot').textContent+'\n\n'+t('lN')+':\n'+(lang==='lv'?'Piegādes adrese':'Delivery address')+':\n';
   location.href='mailto:hello@eglyte.com?subject='+encodeURIComponent('Eglytė order')+'&body='+encodeURIComponent(body)});
 
 $('#orderForm').addEventListener('submit',e=>{
