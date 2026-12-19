@@ -250,6 +250,15 @@ dialog{background:#fff;color:#111}
 .share .lnk{color:#111;text-decoration:none;border-bottom:1px solid #111;padding-bottom:2px;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
 </style>
 <style>.share .coll{margin-top:22px;padding-top:20px;border-top:1px solid rgb(0 0 0/.18);font-style:italic;font-size:clamp(19px,2vw,23px)}</style>
+<style>
+.top .l a,.top .r a,.top .r button{white-space:nowrap}
+@media(max-width:1240px){
+header .top{grid-template-columns:auto 1fr;grid-template-areas:"m m" "l r";row-gap:2px;padding-top:12px;min-height:0}
+header .top .mark{grid-area:m;justify-self:center}
+header .top .l{grid-area:l}header .top .r{grid-area:r;gap:14px}}
+@media(max-width:560px){header .top .r a[href*="annaegleart"]{display:none}}
+@media(max-width:480px){header .top .l a[href="#custom"]{display:none}header .top .r{gap:10px}}
+</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
