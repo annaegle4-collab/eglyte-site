@@ -303,6 +303,13 @@ header a.ig{display:grid;place-items:center;min-width:32px;min-height:44px}
 #pd .shr{align-self:flex-start;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font-family:inherit;font-size:15px;cursor:pointer;padding:6px 0;text-shadow:0 0 6px rgb(58 36 18/.9)}
 #pd .shr .tri{width:18px;height:18px}
 </style>
+<style>
+#pd .wbtn{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;justify-content:center;flex:0 0 48px}
+#pd .wbtn .tri{width:24px;height:24px}
+.card .heart{border:1px solid currentColor!important;border-radius:50%!important;width:40px!important;height:40px!important;margin:-6px -4px 0 0!important}
+.card .heart .tri{width:22px!important;height:22px!important}
+#pd .mw{border:1px solid #3a2412}
+</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
@@ -510,10 +517,10 @@ let cur=null,sel={};
 function openP(id){
   cur=P.find(p=>p.id===id);sel={metal:'silver',size:null};
   $('#pdBody').innerHTML=`<div class="gal"><img id="pdImg" src="${cur.imgs[0]}" alt="${nm(cur)}">${cur.imgs.length>1?`<div class="gdots">${cur.imgs.map((u,i)=>`<button data-gi="${i}" aria-pressed="${i===0}" aria-label="${i+1}"><img src="${u}" alt=""></button>`).join('')}</div>`:''}</div>
-  <div class="info"><div class="ttl"><h2>${nm(cur)}</h2><button class="pw" data-pw="${cur.id}" aria-label="Wishlist" aria-pressed="${wish.includes(cur.id)}">${TRI}</button></div><span style="font-size:20px" id="pPrice">${eur(cur.price)}</span><p>${t('txt')[cur.id]}</p>
+  <div class="info"><div class="ttl"><h2>${nm(cur)}</h2></div><span style="font-size:20px" id="pPrice">${eur(cur.price)}</span><p>${t('txt')[cur.id]}</p>
    <div><p class="lbl">${t('metal')}</p><div class="opts" data-k="metal"><button data-v="silver" aria-pressed="true">${t('silver')}</button><button data-v="gold" aria-pressed="false">${t('gold')}</button></div></div>
    ${cur.cat==='fingers'?`<div><p class="lbl">${t('size')}</p><div class="opts" data-k="size">${sizes.map(s=>`<button data-v="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>`:''}
-   <div class="acts"><button class="btn" id="add">${t('add')}</button><button class="wbtn" data-pw="${cur.id}" aria-pressed="${wish.includes(cur.id)}">${TRI}<span>${lang==='lv'?'Vēlmju sarakstā':'Wishlist'}</span></button></div>
+   <div class="acts"><button class="btn" id="add">${t('add')}</button><button class="wbtn" data-pw="${cur.id}" aria-label="Wishlist" title="Wishlist" aria-pressed="${wish.includes(cur.id)}">${TRI}<span class="sr">${lang==='lv'?'Vēlmju sarakstā':'Wishlist'}</span></button></div>
    <button class="shr" data-share="${cur.id}"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v7h14v-7"/></svg><span>${lang==='lv'?'Dalīties':'Share'}</span></button>
    <p class="note">${t('made')}</p></div>
   <div class="more"><button class="nav" data-nav="-1" aria-label="Previous">‹</button><div class="mlist">${P.filter(p=>p!==cur).map(p=>`<div class="mi"><button class="mo" data-open="${p.id}" title="${nm(p)}"><img src="${p.img}" alt="${nm(p)}"></button><button class="mw" data-pw="${p.id}" aria-label="Wishlist" aria-pressed="${wish.includes(p.id)}">${TRI}</button></div>`).join('')}</div><button class="nav" data-nav="1" aria-label="Next">${lang==='lv'?'Nākamais':'Next'} ›</button></div>`;
