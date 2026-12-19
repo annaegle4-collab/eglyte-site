@@ -358,7 +358,7 @@ body.catv footer{display:none}
 <header>
   <div class="top">
     <div class="l"><a class="hide" href="#about" data-t="nAbout">About</a><a href="#custom" data-t="nCustom">Custom order</a><a href="#contacts" id="openC" data-t="nCont">Contacts</a></div>
-    <a class="mark" href="#top">Eglytė</a>
+    <a class="mark" id="home" href="/" aria-label="Eglytė – home">Eglytė</a>
     <div class="r">
       <a class="hide" href="https://annaegle.com/" rel="noopener" data-t="nSculpt">Sculptures ↗</a>
       <a class="ig" href="https://www.instagram.com/egglyto/" target="_blank" rel="noopener" aria-label="Instagram @egglyto"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg></a>
@@ -437,7 +437,7 @@ body.catv footer{display:none}
 </main>
 
 <footer class="band"><div class="wrap">
-  <span class="mark">Eglytė</span>
+  <a class="mark" href="#" onclick="event.preventDefault();document.getElementById('home').click()" style="text-decoration:none;color:inherit">Eglytė</a>
   <span class="note" data-t="foot">Silver and gold microsculptures · Riga, Latvia</span>
   <a class="note iglink" href="https://www.instagram.com/egglyto/" target="_blank" rel="noopener"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" class="dot"/></svg> @egglyto</a>
   <div class="legal"><span>© 2026 Eglytė · Made in the Baltics</span><a href="#privacy" data-doc="privacy" data-t="lPriv">Privacy</a><a href="#terms" data-doc="terms" data-t="lTerms">Terms of sale</a></div>
@@ -625,6 +625,9 @@ $('#pd').addEventListener('click',e=>{
 });
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('[data-doc]').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();['privacy','terms'].forEach(k=>$('#doc-'+k).hidden=k!==l.dataset.doc);$('#doc').showModal();$('#doc').scrollTop=0}));
+$('#home').addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  if(cat!=='all'){cat='all';$('#cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='all'));draw();setBg()}
+  scrollTo({top:0,behavior:'smooth'})});
 $('#openC').addEventListener('click',e=>{e.preventDefault();$('#ct').showModal()});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
