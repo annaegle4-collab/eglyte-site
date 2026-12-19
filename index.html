@@ -260,6 +260,11 @@ header .top .l{grid-area:l}header .top .r{grid-area:r;gap:14px}}
 @media(max-width:480px){header .top .l a[href="#custom"]{display:none}header .top .r{gap:10px}}
 </style>
 <style>#bgi{position:fixed;inset:0;z-index:-1;background:center 65%/cover no-repeat;opacity:0;transition:opacity .6s;pointer-events:none}#bgi.on{opacity:1}</style>
+<style>
+#shop.few .head{justify-content:center;text-align:center;flex-direction:column;align-items:center}
+#shop.few .grid{grid-template-columns:minmax(0,440px)!important;justify-content:center}
+#shop.few .soon{align-items:center;text-align:center}
+</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
@@ -308,7 +313,6 @@ header .top .l{grid-area:l}header .top .r{grid-area:r;gap:14px}}
 <section class="band" id="shop"><div class="wrap">
   <div class="head">
     <h2 id="catTitle">All pieces</h2>
-    <p class="note" data-t="ph">Names and prices are placeholders until Anna confirms them.</p>
   </div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -449,6 +453,7 @@ function setBg(){const e=document.getElementById('bgi');if(!e)return;const i=CK.
 function draw(){
   const L=P.filter(p=>cat==='all'||p.cat===cat), label=t('cats')[cat];
   $('#catTitle').textContent=cat==='all'?t('allP'):label;
+  $('#shop').classList.toggle('few',L.length<=1);
   $('#grid').innerHTML=L.map(p=>`<button class="card" data-id="${p.id}">
    <img class="th" src="${p.img}" alt="" loading="lazy"><span class="nm">${nm(p)}</span><span class="heart" role="button" tabindex="0" data-w="${p.id}" aria-label="Wishlist" aria-pressed="${wish.includes(p.id)}">${TRI}</span>
    <span class="meta"><span>${t('cats')[p.cat]}</span><b>${eur(p.price)}</b></span></button>`).join('')
