@@ -274,6 +274,20 @@ header .top .l{grid-area:l}header .top .r{grid-area:r;gap:14px}}
 #pd .btn{background:#fff!important;color:#3a2412!important;text-shadow:none;border:0}
 #pd .x{background:rgb(255 255 255/.85)}</style>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+#pd .ttl{display:flex;align-items:center;gap:14px}
+#pd .pw{background:none;border:0;color:#fff;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 0 4px rgb(58 36 18/.9))}
+#pd .pw .tri{width:28px;height:28px}
+#pd .more{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid rgb(255 255 255/.35)}
+#pd .mlist{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;flex:1;justify-content:safe center;padding:4px 10px 10px;scrollbar-width:thin}
+#pd .mi{position:relative;flex:none}
+#pd .mo{width:58px;height:58px;border-radius:50%;overflow:hidden;padding:0;border:1px solid rgb(255 255 255/.8);cursor:pointer;background:none}
+#pd .mo img{width:100%;height:100%;object-fit:cover;max-height:none}
+#pd .mw{position:absolute;right:-8px;bottom:-6px;width:26px;height:26px;border-radius:50%;border:0;background:rgb(255 255 255/.9);color:#3a2412;display:grid;place-items:center;padding:0;cursor:pointer}
+#pd .mw .tri{width:16px;height:16px;vertical-align:0}
+#pd .nav{background:none;border:1px solid rgb(255 255 255/.75);color:#fff;min-height:44px;padding:0 16px;font-family:inherit;font-size:16px;letter-spacing:.08em;cursor:pointer;text-shadow:0 0 6px rgb(58 36 18/.9);flex:none}
+@media(max-width:720px){#pd .more{padding:12px 10px}#pd .mlist{justify-content:flex-start}}
+</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
@@ -478,16 +492,21 @@ let cur=null,sel={};
 function openP(id){
   cur=P.find(p=>p.id===id);sel={metal:'silver',size:null};
   $('#pdBody').innerHTML=`<div class="gal"><img id="pdImg" src="${cur.imgs[0]}" alt="${nm(cur)}">${cur.imgs.length>1?`<div class="gdots">${cur.imgs.map((u,i)=>`<button data-gi="${i}" aria-pressed="${i===0}" aria-label="${i+1}"><img src="${u}" alt=""></button>`).join('')}</div>`:''}</div>
-  <div class="info"><h2>${nm(cur)}</h2><span style="font-size:20px" id="pPrice">${eur(cur.price)}</span><p>${t('txt')[cur.id]}</p>
+  <div class="info"><div class="ttl"><h2>${nm(cur)}</h2><button class="pw" data-pw="${cur.id}" aria-label="Wishlist" aria-pressed="${wish.includes(cur.id)}">${TRI}</button></div><span style="font-size:20px" id="pPrice">${eur(cur.price)}</span><p>${t('txt')[cur.id]}</p>
    <div><p class="lbl">${t('metal')}</p><div class="opts" data-k="metal"><button data-v="silver" aria-pressed="true">${t('silver')}</button><button data-v="gold" aria-pressed="false">${t('gold')}</button></div></div>
    ${cur.cat==='fingers'?`<div><p class="lbl">${t('size')}</p><div class="opts" data-k="size">${sizes.map(s=>`<button data-v="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>`:''}
    <button class="btn" id="add">${t('add')}</button>
-   <p class="note">${t('made')}</p></div>`;
+   <p class="note">${t('made')}</p></div>
+  <div class="more"><button class="nav" data-nav="-1" aria-label="Previous">‹</button><div class="mlist">${P.filter(p=>p!==cur).map(p=>`<div class="mi"><button class="mo" data-open="${p.id}" title="${nm(p)}"><img src="${p.img}" alt="${nm(p)}"></button><button class="mw" data-pw="${p.id}" aria-label="Wishlist" aria-pressed="${wish.includes(p.id)}">${TRI}</button></div>`).join('')}</div><button class="nav" data-nav="1" aria-label="Next">${lang==='lv'?'Nākamais':'Next'} ›</button></div>`;
   $('#pd').classList.toggle('bg2',P.indexOf(cur)%2===1);
-  $('#pd').showModal();
+  if(!$('#pd').open)$('#pd').showModal();$('#pd').scrollTop=0;
 }
 function showG(i){const n=cur.imgs.length;i=(i+n)%n;$('#pdImg').src=cur.imgs[i];$('#pdImg').dataset.i=i;document.querySelectorAll('.gdots button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.gi===i))}
-$('#pdBody').addEventListener('click',e=>{const g=e.target.closest('[data-gi]');if(g){showG(+g.dataset.gi);return}if(e.target.id==='pdImg'&&cur.imgs.length>1)showG((+e.target.dataset.i||0)+1)});
+$('#pdBody').addEventListener('click',e=>{
+  const w=e.target.closest('[data-pw]');if(w){toggleW(w.dataset.pw);w.setAttribute('aria-pressed',wish.includes(w.dataset.pw));return}
+  const n=e.target.closest('[data-nav]');if(n){const i=P.indexOf(cur),k=P.length;openP(P[(i+ +n.dataset.nav+k)%k].id);return}
+  const o=e.target.closest('.mo[data-open]');if(o){openP(o.dataset.open);return}
+  const g=e.target.closest('[data-gi]');if(g){showG(+g.dataset.gi);return}if(e.target.id==='pdImg'&&cur.imgs.length>1)showG((+e.target.dataset.i||0)+1)});
 function toggleW(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];saveW();draw();drawWish()}
 $('#grid').addEventListener('click',e=>{const h=e.target.closest('[data-w]');if(h){e.stopPropagation();toggleW(h.dataset.w);return}const c=e.target.closest('.card');if(c)openP(c.dataset.id)});
 $('#grid').addEventListener('keydown',e=>{const h=e.target.closest('[data-w]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();toggleW(h.dataset.w)}});
