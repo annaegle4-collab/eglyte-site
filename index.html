@@ -243,6 +243,12 @@ dialog{background:#fff;color:#111}
 .cti .btn{align-self:flex-start;text-decoration:none}
 @media(max-width:720px){.ctw{grid-template-columns:1fr}.ctw>img{max-height:46vh}.cti{padding:28px 24px}}
 </style>
+<style>
+.share .wrap{text-align:center;max-width:620px;margin-inline:auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.shareT{font-size:clamp(22px,2.4vw,28px);letter-spacing:.22em;text-transform:uppercase;margin:0}
+.share p{margin:0}
+.share .lnk{color:#111;text-decoration:none;border-bottom:1px solid #111;padding-bottom:2px;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
@@ -295,6 +301,11 @@ dialog{background:#fff;color:#111}
   <div class="grid" id="grid"></div>
 </div></section>
 
+<section class="band share"><div class="wrap">
+  <p class="shareT" data-t="shT">Wear it, film it</p>
+  <p data-t="shP">Send us a short video of how you wear your Eglytė piece, and you and a friend each get 10% off your next piece.</p>
+  <a class="lnk" href="#custom" data-t="shB">Send your video</a>
+</div></section>
 <section class="band custom" id="custom"><div class="wrap">
   <div>
     <h2 data-t="cT">Your own piece</h2>
@@ -360,7 +371,7 @@ dialog{background:#fff;color:#111}
 <script>
 {
 const T={
-en:{nAbout:'About',nCont:'Contacts',kT:'Contacts',kP:"Anna Egle's studio, Riga, Latvia. Every piece is made by hand here. For questions, sizes or a piece of your own, write to us.",kB:'Write a message',nCustom:'Custom order',nSculpt:'Sculptures ↗',nBag:'Bag',nAcc:'Account',wT:'Wishlist',wEmpty:'Tap the little three-legged figure next to a piece to keep it here.',view:'View',accT:'Account',accP:'Your account will keep your orders, wishlist, ring size and delivery address in one place.',accN:'Sign-in is not connected yet. It comes with the shop platform before launch. Until then your wishlist and bag are kept in this browser.',accW:'See my wishlist',tag:'Microsculptures you can wear',heroNote:'',what:'Eglytė are small sculptures you can wear: silver and gold forms that stand on three little legs, worn on the finger, the ear, the neck and heart, the shoulder, or as buttons. Like Anna Egle’s large sculptures, they draw in energy and radiate it to their wearer, accompanying them on the journey towards wholeness.',ph:'Names and prices are placeholders until Anna confirms them.',
+en:{nAbout:'About',shT:'Wear it, film it',shP:'Send us a short video of how you wear your Eglytė piece, and you and a friend each get 10% off your next piece.',shB:'Send your video',nCont:'Contacts',kT:'Contacts',kP:"Anna Egle's studio, Riga, Latvia. Every piece is made by hand here. For questions, sizes or a piece of your own, write to us.",kB:'Write a message',nCustom:'Custom order',nSculpt:'Sculptures ↗',nBag:'Bag',nAcc:'Account',wT:'Wishlist',wEmpty:'Tap the little three-legged figure next to a piece to keep it here.',view:'View',accT:'Account',accP:'Your account will keep your orders, wishlist, ring size and delivery address in one place.',accN:'Sign-in is not connected yet. It comes with the shop platform before launch. Until then your wishlist and bag are kept in this browser.',accW:'See my wishlist',tag:'Microsculptures you can wear',heroNote:'',what:'Eglytė are small sculptures you can wear: silver and gold forms that stand on three little legs, worn on the finger, the ear, the neck and heart, the shoulder, or as buttons. Like Anna Egle’s large sculptures, they draw in energy and radiate it to their wearer, accompanying them on the journey towards wholeness.',ph:'Names and prices are placeholders until Anna confirms them.',
  aT:'About',a1:'Eglytė are wearable microsculptures by Anna Egle, a Riga-based sculptor. She began making them in 2024, alongside her exhibition Trejdeviņi at MABOCA gallery, as small versions of her three-legged sculptures.',
  a2:'Like her monumental works, these microsculptures draw in a higher resource and energy and radiate it to their wearer. Standing on their three little legs, they accompany their wearer on the journey and bring them closer to wholeness.',
  a3:'Anna holds an MA in Sculpture from the Art Academy of Latvia. She works in bronze and silver, from miniatures to sacred sculptures up to nine metres tall. Her work has travelled well beyond Riga and has been shown in Estonia, Lithuania, Austria, Italy, Mexico and the United States.',
@@ -375,7 +386,7 @@ en:{nAbout:'About',nCont:'Contacts',kT:'Contacts',kP:"Anna Egle's studio, Riga, 
  sz:'size',req:'on request',goldReq:' + gold on request',rm:'Remove',empty:'Your bag is empty.',
  done:'Your request is ready. Sending is not connected yet, so nothing has been sent.',lN:'Name',lE:'Email',lW:'Where',lM:'Metal',lD:'Details',lI:'Idea',
  txt:{tronis:'A ring that rises into three curling arms around a crown of loops.',koks:'Roots like fingers that grow into a branching crown.',ugunsputns:'A tall form opening into wings.',mezgls:'A low, close-fitting piece of folded silver.',laimnesis:'A small standing figure on three legs, made to walk with its wearer.',trijotne:'Three microsculptures composed together for one hand.'},setN:'Trejdeviņi set'},
-lv:{nAbout:'Par',nCont:'Kontakti',kT:'Kontakti',kP:'Annas Egles darbnīca Rīgā. Katrs darbs šeit tiek veidots ar rokām. Ja ir jautājumi, par izmēru vai savu ideju, raksti mums.',kB:'Rakstīt ziņu',nCustom:'Individuāls pasūtījums',nSculpt:'Skulptūras ↗',nBag:'Grozs',nAcc:'Konts',wT:'Vēlmju saraksts',wEmpty:'Pieskaries mazajam trijkājītim pie darba, lai to saglabātu šeit.',view:'Skatīt',accT:'Konts',accP:'Kontā būs tavi pasūtījumi, vēlmju saraksts, gredzena izmērs un piegādes adrese vienuviet.',accN:'Pieslēgšanās vēl nav ieslēgta. Tā tiks pievienota kopā ar veikala platformu pirms atvēršanas. Līdz tam vēlmju saraksts un grozs glabājas šajā pārlūkā.',accW:'Skatīt vēlmju sarakstu',tag:'Valkājamas mikroskulptūras',heroNote:'',what:'Eglytė ir mazas skulptūras, ko var valkāt: sudraba un zelta formas uz trim kājiņām, ko nēsā pirkstā, ausī, uz kakla un sirds, uz pleca vai kā pogas. Tāpat kā Annas Egles lielās skulptūras, tās piesaista enerģiju un izstaro to savam saimniekam, pavadot viņu ceļā uz veselumu.',ph:'Nosaukumi un cenas ir pagaidu, līdz Anna tos apstiprina.',
+lv:{nAbout:'Par',shT:'Valkā un nofilmē',shP:'Atsūti mums īsu video, kā tu valkā savu Eglytė darbu, un tu un tavs draugs katrs saņemsiet 10% atlaidi nākamajam darbam.',shB:'Sūtīt video',nCont:'Kontakti',kT:'Kontakti',kP:'Annas Egles darbnīca Rīgā. Katrs darbs šeit tiek veidots ar rokām. Ja ir jautājumi, par izmēru vai savu ideju, raksti mums.',kB:'Rakstīt ziņu',nCustom:'Individuāls pasūtījums',nSculpt:'Skulptūras ↗',nBag:'Grozs',nAcc:'Konts',wT:'Vēlmju saraksts',wEmpty:'Pieskaries mazajam trijkājītim pie darba, lai to saglabātu šeit.',view:'Skatīt',accT:'Konts',accP:'Kontā būs tavi pasūtījumi, vēlmju saraksts, gredzena izmērs un piegādes adrese vienuviet.',accN:'Pieslēgšanās vēl nav ieslēgta. Tā tiks pievienota kopā ar veikala platformu pirms atvēršanas. Līdz tam vēlmju saraksts un grozs glabājas šajā pārlūkā.',accW:'Skatīt vēlmju sarakstu',tag:'Valkājamas mikroskulptūras',heroNote:'',what:'Eglytė ir mazas skulptūras, ko var valkāt: sudraba un zelta formas uz trim kājiņām, ko nēsā pirkstā, ausī, uz kakla un sirds, uz pleca vai kā pogas. Tāpat kā Annas Egles lielās skulptūras, tās piesaista enerģiju un izstaro to savam saimniekam, pavadot viņu ceļā uz veselumu.',ph:'Nosaukumi un cenas ir pagaidu, līdz Anna tos apstiprina.',
  aT:'Par Eglytė',a1:'Eglytė ir valkājamas mikroskulptūras, ko veido Rīgā strādājošā tēlniece Anna Egle. Tās viņa sāka veidot 2024. gadā, vienlaikus ar izstādi “Trejdeviņi” galerijā MABOCA, kā savu trīskājaino skulptūru mazās versijas.',
  a2:'Tāpat kā monumentālie darbi, arī šīs mikroskulptūras piesaista augstāku resursu un enerģiju un izstaro to savam saimniekam. Ar savām trim kājiņām tās pavada saimnieku ceļā un tuvina viņu veselumam.',
  a3:'Annai ir maģistra grāds tēlniecībā (Latvijas Mākslas akadēmija). Viņa strādā bronzā un sudrabā, no miniatūrām līdz sakrālām skulptūrām deviņu metru augstumā. Viņas darbi ceļojuši tālu ārpus Rīgas un izstādīti Igaunijā, Lietuvā, Austrijā, Itālijā, Meksikā un ASV.',
