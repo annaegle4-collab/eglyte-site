@@ -229,6 +229,7 @@ dialog{background:#fff;color:#111}
 </style>
 <style>
 #pd::backdrop{background:#3b3a2e url(img/pdbg.jpg) center 70%/cover no-repeat}
+#pd.bg2::backdrop{background-image:url(img/pdbg2.jpg);background-position:center}
 #pd{background:rgb(255 255 255/.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgb(0 0 0/.25)}
 #pd .gal>img{background:transparent}
 </style>
@@ -423,6 +424,7 @@ function openP(id){
    ${cur.cat==='fingers'?`<div><p class="lbl">${t('size')}</p><div class="opts" data-k="size">${sizes.map(s=>`<button data-v="${s}" aria-pressed="false">${s}</button>`).join('')}</div></div>`:''}
    <button class="btn" id="add">${t('add')}</button>
    <p class="note">${t('made')}</p></div>`;
+  $('#pd').classList.toggle('bg2',P.indexOf(cur)%2===1);
   $('#pd').showModal();
 }
 function showG(i){const n=cur.imgs.length;i=(i+n)%n;$('#pdImg').src=cur.imgs[i];$('#pdImg').dataset.i=i;document.querySelectorAll('.gdots button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.gi===i))}
