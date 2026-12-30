@@ -385,11 +385,12 @@ main .coll{border-top-color:rgb(255 255 255/.4)!important}
 #mf .mfb{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}#mf pre{white-space:pre-wrap;font-family:inherit;font-size:16px;background:#f5f3ee;padding:14px;max-height:40vh;overflow:auto}#mf pre:empty{display:none}
 footer .mark,footer a.mark{color:#4a0a14!important;-webkit-text-fill-color:#4a0a14;background:none!important;text-shadow:0 0 14px rgb(255 255 255/.9),0 0 4px rgb(255 255 255/.8)!important}
 header .mark,header a.mark{color:#4a0a14!important;-webkit-text-fill-color:#4a0a14}
+.bgv{pointer-events:none}.bgv::-webkit-media-controls,.bgv::-webkit-media-controls-start-playback-button,.bgv::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
 </style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source id="bgsrc" type="video/mp4"></video>
-<script>(function(){var s=document.getElementById("bgsrc");s.src=matchMedia("(max-width:720px)").matches?"img/bg-m.mp4":"img/bg.mp4";s.parentNode.load()})()</script>
+<script>(function(){var s=document.getElementById("bgsrc");s.src=matchMedia("(max-width:720px)").matches?"img/bg-m.mp4":"img/bg.mp4";var v=s.parentNode;v.muted=true;v.load();var go=function(){if(!v.paused)return;var p=v.play();if(p&&p.catch)p.catch(function(){})};v.addEventListener("canplay",go);["touchend","click","pointerup"].forEach(function(e){addEventListener(e,go,{passive:true})})})()</script>
 <div id="bgi" aria-hidden="true"></div>
 
 <header>
