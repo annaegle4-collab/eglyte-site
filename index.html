@@ -38,7 +38,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus,:focus-visible{outline:0}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px solid var(--blue);outline-offset:1px}
-.cats button:focus-visible{outline:0;border-bottom-color:currentColor}
+.cats button:focus-visible{outline:0}
+html body .cats button[aria-pressed=true],html body .cats button:hover,html body .cats button:focus-visible{border-bottom:2px solid #e6c55a!important}
 .band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;border-radius:0}
@@ -410,7 +411,8 @@ footer{background:#fdf8ad!important;backdrop-filter:none!important}
 main .btn{background:#1a1414!important;color:#fff!important;border-color:#1a1414!important}
 main .btn *{color:#fff!important}
 html body main .btn,html body main .btn *,html body.catv #shop .soon .btn{color:#1a1414!important;background:transparent!important}
-html body main .btn,html body.catv #shop .soon .btn{border:0!important;border-bottom:1px solid #1a1414!important;min-height:0!important;padding:0 0 6px!important;font-size:13px!important;letter-spacing:.28em!important;text-transform:uppercase}
+html body main .btn,html body.catv #shop .soon .btn{background:#e6c55a!important}
+html body main .btn,html body.catv #shop .soon .btn{border:0!important;min-height:46px!important;padding:0 30px!important;font-size:13px!important;letter-spacing:.28em!important;text-transform:uppercase}
 html body #catTitle,html body.catv #catTitle{color:#1a1414!important;-webkit-text-fill-color:#1a1414!important;text-shadow:none!important}
 html body #shop .soon{grid-column:1/-1!important;width:100%!important;max-width:none!important;background:none!important;align-items:center;text-align:center}
 main input,main select,main textarea{background:transparent!important;border-bottom-color:#1a1414!important}
