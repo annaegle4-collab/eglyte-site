@@ -391,7 +391,7 @@ header .mark,header a.mark{color:#4a0a14!important;-webkit-text-fill-color:#4a0a
 .bgv{pointer-events:none}.bgv::-webkit-media-controls,.bgv::-webkit-media-controls-start-playback-button,.bgv::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
 </style>
 <style>
-@media(min-width:900px){
+@media(min-width:900px),(hover:hover) and (pointer:fine) and (min-width:740px){
 html body{background:#fffcc6!important;color:#1a1414}
 .bgv{position:static!important;width:100%!important;height:100%!important;object-fit:cover;z-index:auto!important;display:block}
 #bgi{display:none!important}
@@ -437,8 +437,8 @@ html body #shop .card:hover .heart,html body #shop .card:hover .qa,html body #sh
 .share{background:#fdf8ad}
 }
 </style>
-<script>addEventListener("DOMContentLoaded",function(){if(!matchMedia("(min-width:900px)").matches)return;var g=document.getElementById("grid"),fx=function(){g.querySelectorAll("img.th").forEach(function(i){if(/-th\.jpg/.test(i.src))i.src=i.src.replace("-th.jpg",".jpg")})};new MutationObserver(fx).observe(g,{childList:true});fx();var v=document.querySelector(".bgv"),ph=document.querySelector(".hero .ph");if(v&&ph){ph.appendChild(v);var s=document.getElementById("bgsrc");if(!/bg\.mp4$/.test(s.src)){s.src="img/bg.mp4";v.load()}v.play&&v.play().catch(function(){})}})</script>
-<style>@media(min-width:900px){.bgv{object-fit:cover!important;object-position:50% 60%!important;transform:none;background:transparent!important}}</style>
+<script>addEventListener("DOMContentLoaded",function(){if(!matchMedia("(min-width:900px),(hover:hover) and (pointer:fine) and (min-width:740px)").matches)return;var g=document.getElementById("grid"),fx=function(){g.querySelectorAll("img.th").forEach(function(i){if(/-th\.jpg/.test(i.src))i.src=i.src.replace("-th.jpg",".jpg")})};new MutationObserver(fx).observe(g,{childList:true});fx();var v=document.querySelector(".bgv"),ph=document.querySelector(".hero .ph");if(v&&ph){ph.appendChild(v);var s=document.getElementById("bgsrc");if(!/bg\.mp4$/.test(s.src)){s.src="img/bg.mp4";v.load()}v.play&&v.play().catch(function(){})}})</script>
+<style>@media(min-width:900px),(hover:hover) and (pointer:fine) and (min-width:740px){.bgv{object-fit:cover!important;object-position:50% 60%!important;transform:none;background:transparent!important}}</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source id="bgsrc" type="video/mp4"></video>
