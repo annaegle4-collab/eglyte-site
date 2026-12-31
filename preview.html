@@ -36,7 +36,8 @@ p{margin:0 0 1em;max-width:60ch}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+:focus,:focus-visible{outline:0}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px solid var(--blue);outline-offset:1px}
 .cats button:focus-visible{outline:0;border-bottom-color:currentColor}
 .band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
