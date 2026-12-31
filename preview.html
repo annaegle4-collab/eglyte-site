@@ -392,9 +392,9 @@ header .mark,header a.mark{color:#4a0a14!important;-webkit-text-fill-color:#4a0a
 html body{background:#fbf5d3!important;color:#1a1414}
 .bgv{position:static!important;width:100%!important;height:100%!important;object-fit:cover;z-index:auto!important;display:block}
 #bgi{display:none!important}
-.hero{display:grid!important;grid-template-columns:1fr minmax(0,44vw)!important;min-height:calc(100vh - 140px)!important;border:0!important}
+.hero{display:grid!important;grid-template-columns:1fr minmax(0,58vw)!important;min-height:calc(100vh - 140px)!important;border:0!important}
 .hero .ph{display:block!important;background:none!important;min-height:0!important;height:calc(100vh - 140px);overflow:hidden}
-.hero .txt{justify-content:center!important;padding:0 7vw!important;background:none!important}
+.hero .txt{justify-content:center!important;padding:0 5vw!important;background:none!important}
 .pv-hero{display:flex;flex-direction:column;gap:26px;max-width:520px}
 .pv-hero *{text-shadow:none!important}
 .pv-k{font-size:14px!important;letter-spacing:.32em;text-transform:uppercase;color:#6b5f57!important;margin:0}
@@ -430,7 +430,7 @@ html body #shop .card:hover .heart,html body #shop .card:hover .qa,html body #sh
 }
 </style>
 <script>addEventListener("DOMContentLoaded",function(){if(!matchMedia("(min-width:900px)").matches)return;var g=document.getElementById("grid"),fx=function(){g.querySelectorAll("img.th").forEach(function(i){if(/-th\.jpg/.test(i.src))i.src=i.src.replace("-th.jpg",".jpg")})};new MutationObserver(fx).observe(g,{childList:true});fx();var v=document.querySelector(".bgv"),ph=document.querySelector(".hero .ph");if(v&&ph){ph.appendChild(v);var s=document.getElementById("bgsrc");if(!/bg\.mp4$/.test(s.src)){s.src="img/bg.mp4";v.load()}v.play&&v.play().catch(function(){})}})</script>
-<style>@media(min-width:900px){.bgv{object-position:50% 100%!important;transform:scale(1.15);transform-origin:50% 100%}}</style>
+<style>@media(min-width:900px){.bgv{object-position:50% 100%!important;transform:none}}</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source id="bgsrc" type="video/mp4"></video>
