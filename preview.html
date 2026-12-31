@@ -430,7 +430,7 @@ html body #shop .card:hover .heart,html body #shop .card:hover .qa,html body #sh
 }
 </style>
 <script>addEventListener("DOMContentLoaded",function(){if(!matchMedia("(min-width:900px)").matches)return;var g=document.getElementById("grid"),fx=function(){g.querySelectorAll("img.th").forEach(function(i){if(/-th\.jpg/.test(i.src))i.src=i.src.replace("-th.jpg",".jpg")})};new MutationObserver(fx).observe(g,{childList:true});fx();var v=document.querySelector(".bgv"),ph=document.querySelector(".hero .ph");if(v&&ph){ph.appendChild(v);var s=document.getElementById("bgsrc");if(!/bg\.mp4$/.test(s.src)){s.src="img/bg.mp4";v.load()}v.play&&v.play().catch(function(){})}})</script>
-<style>@media(min-width:900px){.bgv{object-position:50% 95%!important}}</style>
+<style>@media(min-width:900px){.bgv{object-position:50% 100%!important;transform:scale(1.15);transform-origin:50% 100%}}</style>
 </head>
 <body>
 <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/bgposter.jpg" aria-hidden="true"><source id="bgsrc" type="video/mp4"></video>
